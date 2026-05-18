@@ -85,7 +85,7 @@ def parse_args():
     p.add_argument("--lambda_domain", type=float, default=0.1)
 
     # --- Physics ---
-    p.add_argument("--voxel_size", type=float, nargs=3, default=[2.0, 2.0, 2.0])
+    p.add_argument("--voxel_size", type=float, nargs=3, default=[1.4583334, 1.4583334, 2.5])
 
     # --- Domain adaptation ---
     p.add_argument("--use_domain_adapt", action="store_true", default=False)
@@ -104,8 +104,11 @@ def parse_args():
     # --- Hardware ---
     p.add_argument("--device", type=str, default="cuda")
     p.add_argument("--use_amp", action="store_true", default=True)
-    p.add_argument("--num_workers", type=int, default=4)
     p.add_argument("--prefetch_factor", type=int, default=2)
+    p.add_argument("--vertical_flip_prob", type=float, default=0.05,
+                   help="Flip probability along the displayed top-bottom/AP axis")
+    p.add_argument("--z_flip_prob", type=float, default=0.05,
+                   help="Flip probability along the through-plane axis")
 
     return p.parse_args()
 
@@ -265,6 +268,73 @@ class UNet3D(nn.Module):
 
 
 # ===========================================================================
+# V2 Decoder — checkerboard-free (nearest upsample + Conv3d)
+# ===========================================================================
+
+class DecoderBlockV2(nn.Module):
+    """
+    Replaces ConvTranspose3d(k=2,s=2) with Upsample(nearest)+Conv3d.
+    Eliminates checkerboard artifacts (Odena et al. 2016).
+    """
+    def __init__(self, in_ch, skip_ch, out_ch):
+        super().__init__()
+        self.up = nn.Upsample(scale_factor=2, mode='nearest')
+        self.pre_conv = nn.Conv3d(in_ch, out_ch, 3, padding=1, bias=False)
+        self.norm = nn.InstanceNorm3d(out_ch, affine=True)
+        self.act = nn.LeakyReLU(0.2, inplace=True)
+        self.conv = ConvBlock(out_ch + skip_ch, out_ch)
+
+    def forward(self, x, skip):
+        x = self.up(x)
+        x = self.act(self.norm(self.pre_conv(x)))
+        diff = [s - t for s, t in zip(skip.shape[2:], x.shape[2:])]
+        if any(d != 0 for d in diff):
+            pad = []
+            for d in reversed(diff):
+                pad.extend([max(0, d//2), max(0, d - d//2)])
+            x = F.pad(x, pad)
+        x = torch.cat([x, skip], dim=1)
+        return self.conv(x)
+
+
+class UNet3DV2(nn.Module):
+    """3-channel → χ. V2: checkerboard-free decoder."""
+    def __init__(self, in_channels=3, out_channels=1, base_features=32, depth=4):
+        super().__init__()
+        self.depth = depth
+        self.in_conv = ConvBlock(in_channels, base_features)
+        self.encoders = nn.ModuleList()
+        ch = base_features
+        for _ in range(depth):
+            self.encoders.append(EncoderBlock(ch, ch * 2))
+            ch *= 2
+        self.bottleneck = ConvBlock(ch, ch * 2)
+        ch *= 2
+        self.decoders = nn.ModuleList()
+        for i in range(depth):
+            skip_ch = base_features * (2 ** (depth - i))
+            next_ch = skip_ch // 2
+            self.decoders.append(DecoderBlockV2(ch, skip_ch, next_ch))
+            ch = next_ch
+        self.out_conv = nn.Conv3d(ch, out_channels, 1)
+
+    def forward(self, x, return_features=False):
+        x = self.in_conv(x)
+        skips = []
+        for encoder in self.encoders:
+            x, skip = encoder(x)
+            skips.append(skip)
+        x = self.bottleneck(x)
+        bn_features = x
+        for decoder, skip in zip(self.decoders, reversed(skips)):
+            x = decoder(x, skip)
+        chi = self.out_conv(x)
+        if return_features:
+            return chi, bn_features
+        return chi
+
+
+# ===========================================================================
 # Domain Adaptation
 # ===========================================================================
 
@@ -366,24 +436,27 @@ class SyntheticQSM(Dataset):
     """
 
     def __init__(self, data_dir, index_df, patch_size, patches_per_volume=8,
-                 training=True, norm_stats=None):
+                 training=True, norm_stats=None, vertical_flip_prob=0.05,
+                 z_flip_prob=0.05):
         self.data_dir = Path(data_dir)
         self.patch_size = patch_size
         self.patches_per_volume = patches_per_volume
         self.training = training
         self.norm_stats = norm_stats or {}
+        self.vertical_flip_prob = vertical_flip_prob
+        self.z_flip_prob = z_flip_prob
 
         # Filter valid samples
         self.samples = []
         for _, row in index_df.iterrows():
             sid = row["sample_id"]
-            if (self.data_dir / sid / "chi_gt.nii").exists():
+            if (self.data_dir / sid / "chi_gt.nii.gz").exists():
                 self.samples.append(sid)
         if not self.samples:
             raise RuntimeError(f"No valid samples found in {data_dir}")
 
         # Scan first sample for dimensions
-        first = self._load_nifti(self.samples[0], "chi_gt.nii")
+        first = self._load_nifti(self.samples[0], "chi_gt.nii.gz")
         self.vol_shape = first.shape
         print(f"SyntheticQSM: {len(self.samples)} samples, "
               f"vol={self.vol_shape}, patch={patch_size}")
@@ -431,15 +504,22 @@ class SyntheticQSM(Dataset):
 
         # --- Data augmentation (training only) ---
         if self.training:
-            # Random axis flips
-            for ax in range(3):
-                if random.random() < 0.5:
-                    phi_p = np.flip(phi_p, axis=ax).copy()
-                    mag_p = np.flip(mag_p, axis=ax).copy()
-                    r2s_p = np.flip(r2s_p, axis=ax).copy()
-                    chi_p = np.flip(chi_p, axis=ax).copy()
-                    phl_p = np.flip(phl_p, axis=ax).copy()
-                    msk_p = np.flip(msk_p, axis=ax).copy()
+            # Orientation-safe flips only: never flip the left-right axis.
+            if random.random() < self.vertical_flip_prob:
+                phi_p = np.flip(phi_p, axis=1).copy()
+                mag_p = np.flip(mag_p, axis=1).copy()
+                r2s_p = np.flip(r2s_p, axis=1).copy()
+                chi_p = np.flip(chi_p, axis=1).copy()
+                phl_p = np.flip(phl_p, axis=1).copy()
+                msk_p = np.flip(msk_p, axis=1).copy()
+
+            if random.random() < self.z_flip_prob:
+                phi_p = np.flip(phi_p, axis=2).copy()
+                mag_p = np.flip(mag_p, axis=2).copy()
+                r2s_p = np.flip(r2s_p, axis=2).copy()
+                chi_p = np.flip(chi_p, axis=2).copy()
+                phl_p = np.flip(phl_p, axis=2).copy()
+                msk_p = np.flip(msk_p, axis=2).copy()
 
             # Per-channel input augmentation: ±10% scale + Gaussian noise
             # This simulates fitting uncertainty and improves robustness
@@ -472,12 +552,12 @@ class SyntheticQSM(Dataset):
 
     def _load_sample(self, sample_id):
         return {
-            "phi_fitted":  self._load_nifti(sample_id, "phi_fitted.nii"),
-            "mag_fitted":  self._load_nifti(sample_id, "mag_fitted.nii"),
-            "r2s_fitted":  self._load_nifti(sample_id, "r2s_fitted.nii"),
-            "chi_gt":      self._load_nifti(sample_id, "chi_gt.nii"),
-            "phi_local":   self._load_nifti(sample_id, "phi_local.nii"),
-            "mask":        self._load_nifti(sample_id, "roi_mask.nii"),
+            "phi_fitted":  self._load_nifti(sample_id, "phi_fitted.nii.gz"),
+            "mag_fitted":  self._load_nifti(sample_id, "mag_fitted.nii.gz"),
+            "r2s_fitted":  self._load_nifti(sample_id, "r2s_fitted.nii.gz"),
+            "chi_gt":      self._load_nifti(sample_id, "chi_gt.nii.gz"),
+            "phi_local":   self._load_nifti(sample_id, "phi_local.nii.gz"),
+            "mask":        self._load_nifti(sample_id, "roi_mask.nii.gz"),
         }
 
     def _load_nifti(self, sample_id, fname):
@@ -496,13 +576,16 @@ class RealQSM(Dataset):
     On access, does on-the-fly signal fitting to produce 3-ch input.
     """
 
-    def __init__(self, data_dir, patch_size, patches_per_volume=8, norm_stats=None):
+    def __init__(self, data_dir, patch_size, patches_per_volume=8, norm_stats=None,
+                 vertical_flip_prob=0.05, z_flip_prob=0.05):
         from signal_fitting import fit_signal
 
         self.data_dir = Path(data_dir)
         self.patch_size = patch_size
         self.patches_per_volume = patches_per_volume
         self.norm_stats = norm_stats or {}
+        self.vertical_flip_prob = vertical_flip_prob
+        self.z_flip_prob = z_flip_prob
         self._fit_fn = fit_signal
 
         # Find subjects
@@ -552,12 +635,15 @@ class RealQSM(Dataset):
         mag_p = data["mag_fitted"][sx:sx+px, sy:sy+py, sz:sz+pz].copy()
         r2s_p = data["r2s_fitted"][sx:sx+px, sy:sy+py, sz:sz+pz].copy()
 
-        # Augment (flips only, no label to keep consistent)
-        for ax in range(3):
-            if random.random() < 0.5:
-                phi_p = np.flip(phi_p, axis=ax).copy()
-                mag_p = np.flip(mag_p, axis=ax).copy()
-                r2s_p = np.flip(r2s_p, axis=ax).copy()
+        # Augment with orientation-safe flips only.
+        if random.random() < self.vertical_flip_prob:
+            phi_p = np.flip(phi_p, axis=1).copy()
+            mag_p = np.flip(mag_p, axis=1).copy()
+            r2s_p = np.flip(r2s_p, axis=1).copy()
+        if random.random() < self.z_flip_prob:
+            phi_p = np.flip(phi_p, axis=2).copy()
+            mag_p = np.flip(mag_p, axis=2).copy()
+            r2s_p = np.flip(r2s_p, axis=2).copy()
 
         x = np.stack([phi_p, mag_p, r2s_p], axis=0).astype(np.float32)
 
@@ -661,7 +747,9 @@ def main():
     data_dir = Path(args.data_root) / "data"
     train_ds = SyntheticQSM(data_dir, train_idx, tuple(args.patch_size),
                             args.patches_per_volume, training=True,
-                            norm_stats=norm_stats)
+                            norm_stats=norm_stats,
+                            vertical_flip_prob=args.vertical_flip_prob,
+                            z_flip_prob=args.z_flip_prob)
     val_ds   = SyntheticQSM(data_dir, val_idx, tuple(args.patch_size),
                             args.patches_per_volume, training=False,
                             norm_stats=norm_stats)
@@ -678,7 +766,9 @@ def main():
     real_loader = None
     if args.use_domain_adapt and args.real_data_dir:
         real_ds = RealQSM(args.real_data_dir, tuple(args.patch_size),
-                          args.patches_per_volume, norm_stats=norm_stats)
+                          args.patches_per_volume, norm_stats=norm_stats,
+                          vertical_flip_prob=args.vertical_flip_prob,
+                          z_flip_prob=args.z_flip_prob)
         real_loader = DataLoader(real_ds, batch_size=args.batch_size,
                                  shuffle=True, num_workers=args.num_workers,
                                  pin_memory=True, drop_last=True)
