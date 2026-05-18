@@ -110,27 +110,37 @@ def fit_signal_from_noisy(signal_mag, signal_phs, tes_ms, mask=None):
     weights = weights / w_sum
 
     # Weighted least squares: β = (XᵀWX)⁻¹XᵀW y
-    # Compute per-voxel weighted XᵀWX (shape: N_vox, 2, 2)
-    XtWX = np.einsum('vi,vj,vk->vij', X, weights, X[:, :, np.newaxis]
-                     if False else np.zeros((mags_flat.shape[0], 2, 2)))
+    # X = [1, TE], weights[v,i] = w_i^v (normalised per voxel)
+    # XᵀWX = [[Σw, Σw·te], [Σw·te, Σw·te²]]  per voxel
+    w_sum_row  = np.sum(weights, axis=-1)                        # (N_vox,)
+    w_sum_te   = np.sum(weights * te_s, axis=-1)                  # (N_vox,)
+    w_sum_te2  = np.sum(weights * te_s**2, axis=-1)               # (N_vox,)
 
-    # More explicit computation:
     XtWX = np.zeros((mags_flat.shape[0], 2, 2))
-    for v in range(mags_flat.shape[0]):
-        W = np.diag(weights[v])
-        XtWX[v] = X.T @ W @ X
-
-    # Regularise to avoid singular matrices
+    XtWX[:, 0, 0] = w_sum_row
+    XtWX[:, 0, 1] = w_sum_te
+    XtWX[:, 1, 0] = w_sum_te
+    XtWX[:, 1, 1] = w_sum_te2
     XtWX += 1e-6 * np.eye(2)[np.newaxis, :, :]
 
-    XtWy = np.einsum('vi,vj,vj->vi', X, weights, log_mags)
+    # XᵀWy = [Σw·y, Σw·y·te]  per voxel
+    XtWy = np.zeros((mags_flat.shape[0], 2))
+    XtWy[:, 0] = np.sum(weights * log_mags, axis=-1)
+    XtWy[:, 1] = np.sum(weights * log_mags * te_s, axis=-1)
 
-    # Solve per-voxel 2×2 systems
-    beta_mag = np.linalg.solve(XtWX, XtWy)  # (N_vox, 2)
-    # β₀ = log(W) → W = exp(β₀)
-    # β₁ = -R2* → R2* = -β₁
-    mag_flat = np.exp(beta_mag[:, 0])
-    r2s_flat = np.maximum(0.0, -beta_mag[:, 1])
+    # Solve per-voxel 2×2 systems: β = (XᵀWX)⁻¹ · (XᵀWy)
+    # Explicit 2×2 inverse: [[a,b],[b,c]]⁻¹ = 1/det * [[c,-b],[-b,a]]
+    a = XtWX[:, 0, 0]
+    b = XtWX[:, 0, 1]
+    c = XtWX[:, 1, 1]
+    det = a * c - b * b
+    det = np.maximum(det, 1e-12)
+    y0 = XtWy[:, 0]
+    y1 = XtWy[:, 1]
+    beta0 = (c * y0 - b * y1) / det   # log(W)
+    beta1 = (a * y1 - b * y0) / det   # -R2*
+    mag_flat = np.exp(beta0)
+    r2s_flat = np.maximum(0.0, -beta1)
 
     mag_fitted = mag_flat.reshape(Nx, Ny, Nz).astype(np.float32)
     r2s_fitted = r2s_flat.reshape(Nx, Ny, Nz).astype(np.float32)

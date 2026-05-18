@@ -1,0 +1,27 @@
+# Julia/Python local state
+Manifest.toml
+__pycache__/
+*.py[cod]
+*.log
+*.err.log
+*.out.log
+
+# Generated datasets, predictions, and training artifacts
+dataset/
+results/
+batch_results*/
+checkpoints*/
+chi_pred*.nii
+*_phi_fitted.nii
+*_mag_fitted.nii
+*_r2s_fitted.nii
+*.nii
+*.nii.gz
+
+# Large phantom template assets; keep them locally in src/models/common/.
+*.jld2
+
+# Local IDE/runtime files
+.claude/
+.idea/
+tree.txt
