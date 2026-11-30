@@ -1,0 +1,46 @@
+{
+  "EC1-N_seed_26111251": {
+    "file": "ema_step0002000.pt",
+    "sha256": "d10f42765bf89e9e03f158f574e2e6dbb12bbb8c6e15334f99619273a7b5a21f"
+  },
+  "EC1-N_seed_26111252": {
+    "file": "ema_step0002000.pt",
+    "sha256": "cfdd84306a0522fc7afe78e7cd68bd768ea5ed182ba34f7df60d26004d6cdee0"
+  },
+  "original_condflow_v4": {
+    "file": "best_model_30k.pt",
+    "sha256": "5250adf1c77af7877dd38022c9d2ec259fc212351e09fa7c29f6d5d5b4af3f49"
+  },
+  "GAB-ON": {
+    "file": "on_final.pt",
+    "sha256": "9c6706e4b60f349cfcf30c65d10f234a39043baeb8602381a7d4bb7792aa30c0"
+  },
+  "GAB-OFF": {
+    "file": "off_final.pt",
+    "sha256": "e707663976e37d023017f210d096784972ff68a63351ef0a6876bc5f6fe2e04b"
+  },
+  "PIA-REG": {
+    "file": "final.pt",
+    "sha256": "715418703fd66c04c421591faf9bc8de9686125755b1dfad1b153427597279ec"
+  },
+  "PIA-MIX": {
+    "file": "final.pt",
+    "sha256": "8ae29c24c5bdb868e8f42d774eb04d0b61b6219320052838f20a46e9ece071e4"
+  },
+  "RPS-DELTA": {
+    "file": "final.pt",
+    "sha256": "bafe5a8edca3ec03a1509f915da2c554270eb32a11deac24e94fc7d5bf6efdf9"
+  },
+  "RPS-REPEAT": {
+    "file": "final.pt",
+    "sha256": "2c3d1916477e4c70d21f76613ccff3ca353e436845331173d56ab0fdefbcc997"
+  },
+  "GON-SIGNAL": {
+    "file": "final.pt",
+    "sha256": "6097337249b526066bb7fbc292bc7c51ac0bf1169100dee6ce6bd8b06ab646e0"
+  },
+  "GON-ADAPTIVE": {
+    "file": "final.pt",
+    "sha256": "fe02270dae3fcc9fd6fd9b8a6134a670dd9342ca868f1fff4977938479004a62"
+  }
+}

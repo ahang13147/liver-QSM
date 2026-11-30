@@ -1,0 +1,1099 @@
+{
+  "source_registry_as_of": "2026-11-19T22:45:36+08:00",
+  "entries": [
+    {
+      "id": "FM1-20261112-A",
+      "aliases": [
+        "A",
+        "A_cnn_geometric"
+      ],
+      "stage": "FM1 首轮",
+      "kind": "训练",
+      "meaning": "两输入 3D CNN；仅几何形状训练",
+      "parent": "随机初始化"
+    },
+    {
+      "id": "FM1-20261112-B",
+      "aliases": [
+        "B",
+        "B_cnn_mixed"
+      ],
+      "stage": "FM1 首轮",
+      "kind": "训练",
+      "meaning": "相同 CNN；几何与不规则形状混合",
+      "parent": "随机初始化"
+    },
+    {
+      "id": "FM1-20261112-C",
+      "aliases": [
+        "C",
+        "C_cnn_mixed_delta"
+      ],
+      "stage": "FM1 首轮",
+      "kind": "训练",
+      "meaning": "B 加全 mask 已知增量差分损失",
+      "parent": "随机初始化"
+    },
+    {
+      "id": "FM1-20261112-D",
+      "aliases": [
+        "D",
+        "D_unrolled_mixed_delta"
+      ],
+      "stage": "FM1 首轮",
+      "kind": "训练",
+      "meaning": "三步共享 CNN 的物理展开；混合形状与增量损失",
+      "parent": "随机初始化"
+    },
+    {
+      "id": "FM2-20261112-E",
+      "aliases": [
+        "E",
+        "E_long_control"
+      ],
+      "stage": "FM2 数据与网络",
+      "kind": "训练",
+      "meaning": "D 架构、原 144 训练体积，固定 4,000 步预算",
+      "parent": "固定同轮初始化方案"
+    },
+    {
+      "id": "FM2-20261112-F",
+      "aliases": [
+        "F",
+        "F_augmented_data"
+      ],
+      "stage": "FM2 数据与网络",
+      "kind": "训练",
+      "meaning": "E 架构损失不变，增加到 528 训练体积",
+      "parent": "固定同轮初始化方案"
+    },
+    {
+      "id": "FM2-20261112-G",
+      "aliases": [
+        "G",
+        "G_zero_tkd_network"
+      ],
+      "stage": "FM2 数据与网络",
+      "kind": "训练",
+      "meaning": "F 数据；TKD 初值 + 减去 magnitude-only 零场响应",
+      "parent": "固定同轮初始化方案"
+    },
+    {
+      "id": "FM2-20261112-H",
+      "aliases": [
+        "H",
+        "H_roi_edge_loss"
+      ],
+      "stage": "FM2 数据与网络",
+      "kind": "训练",
+      "meaning": "G + ROI 增量损失 + 监督边缘损失",
+      "parent": "固定同轮初始化方案"
+    },
+    {
+      "id": "FM2-20261112-G-MEAN2",
+      "aliases": [
+        "G_mean2"
+      ],
+      "stage": "FM2 数据与网络",
+      "kind": "集成推理",
+      "meaning": "两个种子预测体积等权平均后重新评分",
+      "parent": "G 两枚固定权重"
+    },
+    {
+      "id": "FM2-20261112-H-MEAN2",
+      "aliases": [
+        "H_mean2"
+      ],
+      "stage": "FM2 数据与网络",
+      "kind": "集成推理",
+      "meaning": "两个种子预测体积等权平均后重新评分",
+      "parent": "H 两枚固定权重"
+    },
+    {
+      "id": "NB3-20261112-I",
+      "aliases": [
+        "I",
+        "I_replay"
+      ],
+      "stage": "NB3 噪声与背景",
+      "kind": "训练",
+      "meaning": "H 继续训练；原 528 体积",
+      "parent": "同种子 H"
+    },
+    {
+      "id": "NB3-20261112-I-MEAN2",
+      "aliases": [
+        "I_replay_mean2",
+        "I_mean2"
+      ],
+      "stage": "NB3 噪声与背景",
+      "kind": "集成推理",
+      "meaning": "两个种子等权平均后评分",
+      "parent": "I 两枚固定 EMA"
+    },
+    {
+      "id": "NB3-20261112-J",
+      "aliases": [
+        "J",
+        "J_noise_data"
+      ],
+      "stage": "NB3 噪声与背景",
+      "kind": "训练",
+      "meaning": "40%重放 + 60%重生成；白/相关/异方差噪声与空白增强",
+      "parent": "同种子 H"
+    },
+    {
+      "id": "NB3-20261112-J-MEAN2",
+      "aliases": [
+        "J_noise_data_mean2",
+        "J_mean2"
+      ],
+      "stage": "NB3 噪声与背景",
+      "kind": "集成推理",
+      "meaning": "两个种子等权平均后评分",
+      "parent": "J 两枚固定 EMA"
+    },
+    {
+      "id": "NB3-20261112-K",
+      "aliases": [
+        "K",
+        "K_noise_bg_data"
+      ],
+      "stage": "NB3 噪声与背景",
+      "kind": "训练",
+      "meaning": "J 加多项式/外部偶极子背景增强",
+      "parent": "同种子 H"
+    },
+    {
+      "id": "NB3-20261112-K-MEAN2",
+      "aliases": [
+        "K_noise_bg_data_mean2",
+        "K_mean2"
+      ],
+      "stage": "NB3 噪声与背景",
+      "kind": "集成推理",
+      "meaning": "两个种子等权平均后评分",
+      "parent": "K 两枚固定 EMA"
+    },
+    {
+      "id": "NB3-20261112-L",
+      "aliases": [
+        "L",
+        "L_noiseaware"
+      ],
+      "stage": "NB3 噪声与背景",
+      "kind": "训练",
+      "meaning": "K 数据；Tikhonov 初始化 + Haar 噪声内部条件通道",
+      "parent": "同种子 H"
+    },
+    {
+      "id": "NB3-20261112-L-MEAN2",
+      "aliases": [
+        "L_noiseaware_mean2",
+        "L_mean2"
+      ],
+      "stage": "NB3 噪声与背景",
+      "kind": "集成推理",
+      "meaning": "两个种子等权平均后评分",
+      "parent": "L 两枚固定 EMA"
+    },
+    {
+      "id": "NB3-20261112-M",
+      "aliases": [
+        "M",
+        "M_proximal_field"
+      ],
+      "stage": "NB3 物理后处理",
+      "kind": "推理变体",
+      "meaning": "固定近端场一致性求解，无背景基",
+      "parent": "H_mean2"
+    },
+    {
+      "id": "NB3-20261112-N",
+      "aliases": [
+        "N",
+        "N_joint_background"
+      ],
+      "stage": "NB3 物理后处理",
+      "kind": "推理变体",
+      "meaning": "近端求解 + 九项二阶谐和背景；固定 lambda=0.02",
+      "parent": "H_mean2"
+    },
+    {
+      "id": "NB3-20261112-O",
+      "aliases": [
+        "O",
+        "O_L_joint_fixed"
+      ],
+      "stage": "NB3 物理后处理",
+      "kind": "推理变体",
+      "meaning": "L 先验 + 联合背景求解；固定 lambda",
+      "parent": "L_mean2"
+    },
+    {
+      "id": "NB3-20261112-P",
+      "aliases": [
+        "P",
+        "P_L_joint_adaptive"
+      ],
+      "stage": "NB3 物理后处理",
+      "kind": "推理变体",
+      "meaning": "L 先验 + 联合背景求解；噪声自适应 lambda",
+      "parent": "L_mean2"
+    },
+    {
+      "id": "NB3-20261112-Q",
+      "aliases": [
+        "Q",
+        "Q_L_field_adaptive"
+      ],
+      "stage": "NB3 物理后处理",
+      "kind": "推理变体",
+      "meaning": "与 P 相同自适应 lambda，移除背景基",
+      "parent": "L_mean2"
+    },
+    {
+      "id": "NB3-20261112-DIAG-GAUSS",
+      "aliases": [
+        "H GAUSS"
+      ],
+      "stage": "NB3 诊断",
+      "kind": "推理诊断",
+      "meaning": "H_mean2 输出作 mask 归一化 Gaussian sigma=0.5vox 平滑",
+      "parent": "H_mean2"
+    },
+    {
+      "id": "NB3-20261112-DIAG-FIELD-POLY",
+      "aliases": [
+        "H FIELD-POLY"
+      ],
+      "stage": "NB3 诊断",
+      "kind": "推理诊断",
+      "meaning": "从输入场拟合并减去九项谐和多项式",
+      "parent": "H_mean2"
+    },
+    {
+      "id": "RI1-20261112-R0",
+      "aliases": [
+        "R0"
+      ],
+      "stage": "RI1 真实增量",
+      "kind": "复用对照",
+      "meaning": "冻结同种子 L 父模型，不继续训练",
+      "parent": "同种子只读 L"
+    },
+    {
+      "id": "RI1-20261112-R1",
+      "aliases": [
+        "R1"
+      ],
+      "stage": "RI1 真实增量",
+      "kind": "训练",
+      "meaning": "匹配预算的纯仿真继续训练",
+      "parent": "同种子只读 L"
+    },
+    {
+      "id": "RI1-20261112-R2",
+      "aliases": [
+        "R2"
+      ],
+      "stage": "RI1 真实增量",
+      "kind": "训练",
+      "meaning": "仿真监督 + 四真实视图物理 DC；无显式增量损失",
+      "parent": "同种子只读 L"
+    },
+    {
+      "id": "RI1-20261112-R3",
+      "aliases": [
+        "R3"
+      ],
+      "stage": "RI1 真实增量",
+      "kind": "训练",
+      "meaning": "R2 + 显式 ROI 增量损失，原小系数",
+      "parent": "同种子只读 L"
+    },
+    {
+      "id": "RI1-20261112-R4",
+      "aliases": [
+        "R4"
+      ],
+      "stage": "RI1 真实增量",
+      "kind": "训练",
+      "meaning": "R2 + 背景不变性损失",
+      "parent": "同种子只读 L"
+    },
+    {
+      "id": "RI1-20261112-R5",
+      "aliases": [
+        "R5"
+      ],
+      "stage": "RI1 真实增量",
+      "kind": "训练",
+      "meaning": "R2 + 增量损失 + 背景不变性",
+      "parent": "同种子只读 L"
+    },
+    {
+      "id": "RI1-20261112-R0-MEAN2",
+      "aliases": [
+        "R0_mean2",
+        "R0_mean2_s26111251"
+      ],
+      "stage": "RI1 真实增量",
+      "kind": "复用集成",
+      "meaning": "raw=L 两预测均值；post=历史 P",
+      "parent": "NB3-20261112-L-MEAN2 / P"
+    },
+    {
+      "id": "RI2-20261112-N0",
+      "aliases": [
+        "N0"
+      ],
+      "stage": "RI2 增量机制",
+      "kind": "复用对照",
+      "meaning": "复用 R2 的四视图 DC 对照",
+      "parent": "RI1-R2"
+    },
+    {
+      "id": "RI2-20261112-N1",
+      "aliases": [
+        "N1"
+      ],
+      "stage": "RI2 增量机制",
+      "kind": "复用对照",
+      "meaning": "复用 R3 的原增量系数结果",
+      "parent": "RI1-R3"
+    },
+    {
+      "id": "RI2-20261112-N2",
+      "aliases": [
+        "N2"
+      ],
+      "stage": "RI2 增量机制",
+      "kind": "训练",
+      "meaning": "原 ROI 增量公式，按训练梯度校准固定系数；四视图 DC",
+      "parent": "只读 L"
+    },
+    {
+      "id": "RI2-20261112-N3",
+      "aliases": [
+        "N3"
+      ],
+      "stage": "RI2 增量机制",
+      "kind": "训练",
+      "meaning": "幅度平衡增量损失，按同规则校准系数",
+      "parent": "只读 L"
+    },
+    {
+      "id": "RI2-20261112-N4",
+      "aliases": [
+        "N4"
+      ],
+      "stage": "RI2 增量机制",
+      "kind": "训练",
+      "meaning": "N3 损失，但 DC 仅基础/背景基础视图",
+      "parent": "只读 L"
+    },
+    {
+      "id": "RI2-20261112-N5",
+      "aliases": [
+        "N5"
+      ],
+      "stage": "RI2 增量机制",
+      "kind": "训练",
+      "meaning": "无增量标签、无注入输入，只做真实基础/背景 DC",
+      "parent": "只读 L"
+    },
+    {
+      "id": "BG1-20261113-E0",
+      "aliases": [
+        "E0"
+      ],
+      "stage": "BG1 真实几何与背景",
+      "kind": "复用对照",
+      "meaning": "复用 N2 原数据、原 L 网络",
+      "parent": "RI2-N2"
+    },
+    {
+      "id": "BG1-20261113-E1",
+      "aliases": [
+        "E1"
+      ],
+      "stage": "BG1 真实几何与背景",
+      "kind": "训练",
+      "meaning": "原仿真50% + 真实几何合成50%，原 L 网络",
+      "parent": "只读 L"
+    },
+    {
+      "id": "BG1-20261113-E2",
+      "aliases": [
+        "E2"
+      ],
+      "stage": "BG1 真实几何与背景",
+      "kind": "训练",
+      "meaning": "原数据；每个展开步骤估计九项谐和背景并修正梯度/field通道",
+      "parent": "只读 L"
+    },
+    {
+      "id": "BG1-20261113-E3",
+      "aliases": [
+        "E3"
+      ],
+      "stage": "BG1 真实几何与背景",
+      "kind": "训练",
+      "meaning": "E1 新数据 + E2 背景展开",
+      "parent": "只读 L"
+    },
+    {
+      "id": "EC1-20261113-C",
+      "aliases": [
+        "C",
+        "E1-C"
+      ],
+      "stage": "EC1 E1续训",
+      "kind": "训练",
+      "meaning": "E1 原网络/数据/噪声代理继续训练；额外30,000步",
+      "parent": "同种子 BG1-E1 final EMA"
+    },
+    {
+      "id": "EC1-20261113-N",
+      "aliases": [
+        "N",
+        "E1-N"
+      ],
+      "stage": "EC1 E1续训",
+      "kind": "训练",
+      "meaning": "E1 + 多尺度噪声校准，同时用于 Tikhonov 初值、内部条件通道及 post",
+      "parent": "同种子 BG1-E1 final EMA"
+    },
+    {
+      "id": "EC1-20261113-R",
+      "aliases": [
+        "R",
+        "E1-R"
+      ],
+      "stage": "EC1 E1续训",
+      "kind": "训练",
+      "meaning": "旧仿真比例75%，真实几何25%；几何噪声/背景重采样",
+      "parent": "同种子 BG1-E1 final EMA"
+    },
+    {
+      "id": "EC1-20261113-NR",
+      "aliases": [
+        "NR",
+        "E1-NR"
+      ],
+      "stage": "EC1 E1续训",
+      "kind": "训练",
+      "meaning": "N 噪声校准 + R 数据方案",
+      "parent": "同种子 BG1-E1 final EMA"
+    },
+    {
+      "id": "LEGACY-COND-20261104",
+      "aliases": [
+        "legacy",
+        "cached",
+        "bf16",
+        "gaussian",
+        "reflect",
+        "zero_endpoint",
+        "combined"
+      ],
+      "stage": "历史生成/上游/基线",
+      "kind": "历史实验系列",
+      "meaning": "旧 CondFlow 缓存、精度、融合、边界及采样诊断",
+      "parent": "见原计划/权重哈希"
+    },
+    {
+      "id": "LEGACY-SELF-20261104",
+      "aliases": [
+        "real_selfsupervised",
+        "DC64",
+        "synthetic continuation"
+      ],
+      "stage": "历史生成/上游/基线",
+      "kind": "历史实验系列",
+      "meaning": "整幅残差网络 + 全局 DC64；真实留出回波自监督",
+      "parent": "见原计划/权重哈希"
+    },
+    {
+      "id": "LEGACY-UPSTREAM-20261105",
+      "aliases": [
+        "upstream_physics",
+        "upstream_alias",
+        "upstream_calibrated"
+      ],
+      "stage": "历史生成/上游/基线",
+      "kind": "历史实验系列",
+      "meaning": "水脂/场拟合、别名分支、仿真校准与预处理链比较",
+      "parent": "见原计划/权重哈希"
+    },
+    {
+      "id": "FLOW-V2-20261105",
+      "aliases": [
+        "V2",
+        "endpoint_v2",
+        "legacy_long"
+      ],
+      "stage": "历史生成/上游/基线",
+      "kind": "历史实验系列",
+      "meaning": "全体积 endpoint flow matching，少步采样、缓存条件",
+      "parent": "见原计划/权重哈希"
+    },
+    {
+      "id": "FLOW-V3-20261106",
+      "aliases": [
+        "V3",
+        "contrast continuation",
+        "original-loss continuation"
+      ],
+      "stage": "历史生成/上游/基线",
+      "kind": "历史实验系列",
+      "meaning": "V2 配对续训，局部对比度损失对照",
+      "parent": "见原计划/权重哈希"
+    },
+    {
+      "id": "FLOW-V4STAB-20261106",
+      "aliases": [
+        "V4 small-noise",
+        "small-white",
+        "small-noise continuation"
+      ],
+      "stage": "历史生成/上游/基线",
+      "kind": "历史实验系列",
+      "meaning": "缩小采样噪声；仅推理改变和续训的匹配对照",
+      "parent": "见原计划/权重哈希"
+    },
+    {
+      "id": "FLOW-V5-20261107",
+      "aliases": [
+        "V5 physics",
+        "V5 physics plus contrast",
+        "physics untrained"
+      ],
+      "stage": "历史生成/上游/基线",
+      "kind": "历史实验系列",
+      "meaning": "物理校正加入 flow 端点；加/不加对比度损失",
+      "parent": "见原计划/权重哈希"
+    },
+    {
+      "id": "FLOW-RAW-20261107",
+      "aliases": [
+        "fitted_field",
+        "raw_gram"
+      ],
+      "stage": "历史生成/上游/基线",
+      "kind": "历史实验系列",
+      "meaning": "直接噪声到端点的 flow；拟合场与原始回波 Gram 输入",
+      "parent": "见原计划/权重哈希"
+    },
+    {
+      "id": "FLOW-TIME-20261107",
+      "aliases": [
+        "time_balance fitted_field",
+        "time_balance raw_gram"
+      ],
+      "stage": "历史生成/上游/基线",
+      "kind": "历史实验系列",
+      "meaning": "训练时间分布重加权，架构/输入分支匹配",
+      "parent": "见原计划/权重哈希"
+    },
+    {
+      "id": "FLOW-TEACHER-20261107",
+      "aliases": [
+        "field_only",
+        "hybrid",
+        "quality_teacher"
+      ],
+      "stage": "历史生成/上游/基线",
+      "kind": "历史实验系列",
+      "meaning": "质量优先大教师；场条件与回波混合条件",
+      "parent": "见原计划/权重哈希"
+    },
+    {
+      "id": "FLOW-DYNAMIC-20261108",
+      "aliases": [
+        "static",
+        "dynamic",
+        "dynamic_cfm"
+      ],
+      "stage": "历史生成/上游/基线",
+      "kind": "历史实验系列",
+      "meaning": "固定/动态物理条件的 flow 教师对照",
+      "parent": "见原计划/权重哈希"
+    },
+    {
+      "id": "FLOW-PAIR-20261108",
+      "aliases": [
+        "frozen",
+        "absolute",
+        "paired"
+      ],
+      "stage": "历史生成/上游/基线",
+      "kind": "历史实验系列",
+      "meaning": "普通绝对监督 vs 已知增量/同χ扰动配对损失",
+      "parent": "见原计划/权重哈希"
+    },
+    {
+      "id": "FLOW-SHAPE-20261108",
+      "aliases": [
+        "initial",
+        "replay",
+        "simple",
+        "freeform"
+      ],
+      "stage": "历史生成/上游/基线",
+      "kind": "历史实验系列",
+      "meaning": "人工世界、简单形状与不规则异常的训练比较",
+      "parent": "见原计划/权重哈希"
+    },
+    {
+      "id": "FLOW-CONTRAST-20261111",
+      "aliases": [
+        "contrast0",
+        "contrast1",
+        "contrast1 teacher",
+        "flow_contrast_loss_r1"
+      ],
+      "stage": "历史生成/上游/基线",
+      "kind": "历史实验系列",
+      "meaning": "人工 freeform 微调增加 core-control 对比度损失系数1",
+      "parent": "见原计划/权重哈希"
+    },
+    {
+      "id": "LEGACY-V4-STR48-20261112",
+      "aliases": [
+        "original v4",
+        "best_model_30k.pt",
+        "stride48"
+      ],
+      "stage": "历史生成/上游/基线",
+      "kind": "历史实验系列",
+      "meaning": "只读原 CondFlowQSM_v4 权重，config/model_cond_v3.json，stride48 推理",
+      "parent": "见原计划/权重哈希"
+    },
+    {
+      "id": "BASE-XQSM",
+      "aliases": [
+        "xQSM",
+        "xqsm_raw",
+        "xqsm_dc64",
+        "xqsm_projected_0.01"
+      ],
+      "stage": "历史生成/上游/基线",
+      "kind": "历史实验系列",
+      "meaning": "既有 xQSM 及不同前处理/物理修正适配",
+      "parent": "见原计划/权重哈希"
+    },
+    {
+      "id": "BASE-TKD",
+      "aliases": [
+        "TKD",
+        "TKD_0.2"
+      ],
+      "stage": "历史生成/上游/基线",
+      "kind": "历史实验系列",
+      "meaning": "阈值偶极子反演基线",
+      "parent": "见原计划/权重哈希"
+    },
+    {
+      "id": "QSM-NF-20261114-D00",
+      "aliases": [
+        "QSM-NF-20261114-D00"
+      ],
+      "stage": "NF 新设计",
+      "kind": "frozen_reference",
+      "meaning": "Original N; reuse identical-hash scores",
+      "parent": "对应 EC1-N；B阶段父哈希待T阶段后冻结"
+    },
+    {
+      "id": "QSM-NF-20261114-D01",
+      "aliases": [
+        "QSM-NF-20261114-D01"
+      ],
+      "stage": "NF 新设计",
+      "kind": "inference_diagnostic",
+      "meaning": "Replace only initialization sigma with original Haar",
+      "parent": "对应 EC1-N；B阶段父哈希待T阶段后冻结"
+    },
+    {
+      "id": "QSM-NF-20261114-D02",
+      "aliases": [
+        "QSM-NF-20261114-D02"
+      ],
+      "stage": "NF 新设计",
+      "kind": "inference_diagnostic",
+      "meaning": "Replace only internal CNN sigma channel with original Haar",
+      "parent": "对应 EC1-N；B阶段父哈希待T阶段后冻结"
+    },
+    {
+      "id": "QSM-NF-20261114-D03",
+      "aliases": [
+        "QSM-NF-20261114-D03"
+      ],
+      "stage": "NF 新设计",
+      "kind": "inference_diagnostic",
+      "meaning": "Replace only postprocessing sigma with original Haar",
+      "parent": "对应 EC1-N；B阶段父哈希待T阶段后冻结"
+    },
+    {
+      "id": "QSM-NF-20261114-T00",
+      "aliases": [
+        "QSM-NF-20261114-T00"
+      ],
+      "stage": "NF 新设计",
+      "kind": "training",
+      "meaning": "Matched four-view control",
+      "parent": "对应 EC1-N；B阶段父哈希待T阶段后冻结"
+    },
+    {
+      "id": "QSM-NF-20261114-T01",
+      "aliases": [
+        "QSM-NF-20261114-T01"
+      ],
+      "stage": "NF 新设计",
+      "kind": "training",
+      "meaning": "Cross-noise increment response consistency",
+      "parent": "对应 EC1-N；B阶段父哈希待T阶段后冻结"
+    },
+    {
+      "id": "QSM-NF-20261114-T02",
+      "aliases": [
+        "QSM-NF-20261114-T02"
+      ],
+      "stage": "NF 新设计",
+      "kind": "training",
+      "meaning": "Noise power spectrum shaped Tikhonov initialization",
+      "parent": "对应 EC1-N；B阶段父哈希待T阶段后冻结"
+    },
+    {
+      "id": "QSM-NF-20261114-T03",
+      "aliases": [
+        "QSM-NF-20261114-T03"
+      ],
+      "stage": "NF 新设计",
+      "kind": "training",
+      "meaning": "Response consistency plus spectral initialization",
+      "parent": "对应 EC1-N；B阶段父哈希待T阶段后冻结"
+    },
+    {
+      "id": "QSM-NF-20261114-B00",
+      "aliases": [
+        "QSM-NF-20261114-B00"
+      ],
+      "stage": "NF 新设计",
+      "kind": "deferred_training",
+      "meaning": "Matched continuation without internal background branch",
+      "parent": "对应 EC1-N；B阶段父哈希待T阶段后冻结"
+    },
+    {
+      "id": "QSM-NF-20261114-B01",
+      "aliases": [
+        "QSM-NF-20261114-B01"
+      ],
+      "stage": "NF 新设计",
+      "kind": "deferred_training",
+      "meaning": "Nine harmonic modes in each unrolled step plus known synthetic b supervision",
+      "parent": "对应 EC1-N；B阶段父哈希待T阶段后冻结"
+    },
+    {
+      "id": "QSM-NF-20261114-B02",
+      "aliases": [
+        "QSM-NF-20261114-B02"
+      ],
+      "stage": "NF 新设计",
+      "kind": "deferred_training",
+      "meaning": "Same as B01 except external-dipole SVD basis of rank at most 16",
+      "parent": "对应 EC1-N；B阶段父哈希待T阶段后冻结"
+    },
+    {
+      "id": "QSM-NF-20261114-B03",
+      "aliases": [
+        "QSM-NF-20261114-B03"
+      ],
+      "stage": "NF 新设计",
+      "kind": "deferred_training",
+      "meaning": "Same as B02 except no extra synthetic b supervision",
+      "parent": "对应 EC1-N；B阶段父哈希待T阶段后冻结"
+    },
+    {
+      "id": "QSM-AR-20261116-T01",
+      "aliases": [
+        "AR-T01"
+      ],
+      "stage": "AR 锚定增量响应",
+      "kind": "training",
+      "meaning": "当前干净增量 stop-gradient；只对带噪增量新增一致性梯度",
+      "parent": "对应 EC1-20261113-N 2k EMA；独立初始化"
+    },
+    {
+      "id": "QSM-AR-20261116-T02",
+      "aliases": [
+        "AR-T02"
+      ],
+      "stage": "AR 锚定增量响应",
+      "kind": "training",
+      "meaning": "以冻结原始N的干净增量为固定参考",
+      "parent": "对应 EC1-20261113-N 2k EMA；独立初始化"
+    },
+    {
+      "id": "QSM-AR-20261116-T03",
+      "aliases": [
+        "AR-T03"
+      ],
+      "stage": "AR 锚定增量响应",
+      "kind": "training",
+      "meaning": "T02加完整原任务梯度保护；投影去掉冲突辅助梯度",
+      "parent": "对应 EC1-20261113-N 2k EMA；独立初始化"
+    },
+    {
+      "id": "QSM-AR-20261116-D01",
+      "aliases": [
+        "AR-D01"
+      ],
+      "stage": "AR 锚定增量响应",
+      "kind": "training_only_operator_diagnostic",
+      "meaning": "仅训练来源的初始化算子诊断：平坦/估计谱/生成器名义谱，固定与自适应参数",
+      "parent": "对应 EC1-20261113-N 2k EMA；独立初始化"
+    },
+    {
+      "id": "QSM-GC-20261116-T01",
+      "aliases": [
+        "GC-T01"
+      ],
+      "stage": "GC 固定参考梯度强度控制",
+      "kind": "training",
+      "meaning": "固定原N参考；训练来源重新标定公共固定系数",
+      "parent": "对应 EC1-20261113-N 2k EMA；四组独立初始化；同一固定教师"
+    },
+    {
+      "id": "QSM-GC-20261116-T02",
+      "aliases": [
+        "GC-T02"
+      ],
+      "stage": "GC 固定参考梯度强度控制",
+      "kind": "training",
+      "meaning": "T01加每步辅助梯度范数限幅至完整原任务梯度的10%",
+      "parent": "对应 EC1-20261113-N 2k EMA；四组独立初始化；同一固定教师"
+    },
+    {
+      "id": "QSM-GC-20261116-T03",
+      "aliases": [
+        "GC-T03"
+      ],
+      "stage": "GC 固定参考梯度强度控制",
+      "kind": "training",
+      "meaning": "T01加冲突梯度投影，不限幅",
+      "parent": "对应 EC1-20261113-N 2k EMA；四组独立初始化；同一固定教师"
+    },
+    {
+      "id": "QSM-GC-20261116-T04",
+      "aliases": [
+        "GC-T04"
+      ],
+      "stage": "GC 固定参考梯度强度控制",
+      "kind": "training",
+      "meaning": "T01加冲突投影后每步10%范数限幅",
+      "parent": "对应 EC1-20261113-N 2k EMA；四组独立初始化；同一固定教师"
+    },
+    {
+      "id": "QSM-EV2-20261117-DATA",
+      "aliases": [
+        "EV2-DATA"
+      ],
+      "stage": "V2 独立患者交叉因素评价",
+      "kind": "dataset",
+      "meaning": "160个绝对真值体积、384对真实增量、6例真实图像材料；冻结v2",
+      "parent": "V1保留；不训练"
+    },
+    {
+      "id": "QSM-EV2-20261117-N",
+      "aliases": [
+        "EV2-N"
+      ],
+      "stage": "V2 独立患者交叉因素评价",
+      "kind": "evaluation_only",
+      "meaning": "N冻结权重v2评价；raw/post，保持原模型名称与权重",
+      "parent": "V1保留；不训练"
+    },
+    {
+      "id": "QSM-EV2-20261117-NF-T00",
+      "aliases": [
+        "EV2-NF-T00"
+      ],
+      "stage": "V2 独立患者交叉因素评价",
+      "kind": "evaluation_only",
+      "meaning": "NF-T00冻结权重v2评价；raw/post，保持原模型名称与权重",
+      "parent": "V1保留；不训练"
+    },
+    {
+      "id": "QSM-EV2-20261117-GC-T01",
+      "aliases": [
+        "EV2-GC-T01"
+      ],
+      "stage": "V2 独立患者交叉因素评价",
+      "kind": "evaluation_only",
+      "meaning": "GC-T01冻结权重v2评价；raw/post，保持原模型名称与权重",
+      "parent": "V1保留；不训练"
+    },
+    {
+      "id": "QSM-EV2-20261117-GC-T02",
+      "aliases": [
+        "EV2-GC-T02"
+      ],
+      "stage": "V2 独立患者交叉因素评价",
+      "kind": "evaluation_only",
+      "meaning": "GC-T02冻结权重v2评价；raw/post，保持原模型名称与权重",
+      "parent": "V1保留；不训练"
+    },
+    {
+      "id": "QSM-EV2-20261117-GC-T03",
+      "aliases": [
+        "EV2-GC-T03"
+      ],
+      "stage": "V2 独立患者交叉因素评价",
+      "kind": "evaluation_only",
+      "meaning": "GC-T03冻结权重v2评价；raw/post，保持原模型名称与权重",
+      "parent": "V1保留；不训练"
+    },
+    {
+      "id": "QSM-EV2-20261117-GC-T04",
+      "aliases": [
+        "EV2-GC-T04"
+      ],
+      "stage": "V2 独立患者交叉因素评价",
+      "kind": "evaluation_only",
+      "meaning": "GC-T04冻结权重v2评价；raw/post，保持原模型名称与权重",
+      "parent": "V1保留；不训练"
+    },
+    {
+      "id": "QSM-EV2-20261117-xQSM",
+      "aliases": [
+        "EV2-xQSM"
+      ],
+      "stage": "V2 独立患者交叉因素评价",
+      "kind": "evaluation_only",
+      "meaning": "xQSM冻结权重v2评价；raw/post，保持原模型名称与权重",
+      "parent": "V1保留；不训练"
+    },
+    {
+      "id": "QSM-DUALRL-20261117-D00",
+      "aliases": [
+        "DUALRL-D00"
+      ],
+      "stage": "QSM-DUALRL-20261117",
+      "kind": "训练数据方案",
+      "meaning": "独立程序形状、旧RI真实几何及已知增量；与v2患者排除重叠；含噪声和谐波残余背景",
+      "parent": "旧RI 8训练/4验证患者；新随机程序场景"
+    },
+    {
+      "id": "QSM-DUALRL-20261117-N00",
+      "aliases": [
+        "DUALRL-N00"
+      ],
+      "stage": "QSM-DUALRL-20261117",
+      "kind": "冻结基线",
+      "meaning": "原EC1-N",
+      "parent": "EC1-20261113-N"
+    },
+    {
+      "id": "QSM-DUALRL-20261117-N01",
+      "aliases": [
+        "DUALRL-N01"
+      ],
+      "stage": "QSM-DUALRL-20261117",
+      "kind": "验证选择",
+      "meaning": "验证集选择固定物理/网络步长",
+      "parent": "EC1-20261113-N"
+    },
+    {
+      "id": "QSM-DUALRL-20261117-N02",
+      "aliases": [
+        "DUALRL-N02"
+      ],
+      "stage": "QSM-DUALRL-20261117",
+      "kind": "训练计划",
+      "meaning": "冻结N，可微控制器",
+      "parent": "EC1-20261113-N"
+    },
+    {
+      "id": "QSM-DUALRL-20261117-N03",
+      "aliases": [
+        "DUALRL-N03"
+      ],
+      "stage": "QSM-DUALRL-20261117",
+      "kind": "训练计划",
+      "meaning": "冻结N，分组优势PPO控制器",
+      "parent": "EC1-20261113-N"
+    },
+    {
+      "id": "QSM-DUALRL-20261117-F00",
+      "aliases": [
+        "DUALRL-F00"
+      ],
+      "stage": "QSM-DUALRL-20261117",
+      "kind": "冻结基线",
+      "meaning": "原v4权重，统一无回溯ODE基线",
+      "parent": "原CondFlow v4 best_model_30k"
+    },
+    {
+      "id": "QSM-DUALRL-20261117-F01",
+      "aliases": [
+        "DUALRL-F01"
+      ],
+      "stage": "QSM-DUALRL-20261117",
+      "kind": "训练计划",
+      "meaning": "无mag，CFM训练修正分支",
+      "parent": "原CondFlow v4 best_model_30k"
+    },
+    {
+      "id": "QSM-DUALRL-20261117-F02",
+      "aliases": [
+        "DUALRL-F02"
+      ],
+      "stage": "QSM-DUALRL-20261117",
+      "kind": "训练计划",
+      "meaning": "无mag，CFM加可微终点奖励",
+      "parent": "原CondFlow v4 best_model_30k"
+    },
+    {
+      "id": "QSM-DUALRL-20261117-F03",
+      "aliases": [
+        "DUALRL-F03"
+      ],
+      "stage": "QSM-DUALRL-20261117",
+      "kind": "训练计划",
+      "meaning": "无mag，CFM加SDE分组PPO奖励",
+      "parent": "原CondFlow v4 best_model_30k"
+    },
+    {
+      "id": "QSM-DUALRL-20261117-F04",
+      "aliases": [
+        "DUALRL-F04"
+      ],
+      "stage": "QSM-DUALRL-20261117",
+      "kind": "训练计划",
+      "meaning": "有mag，CFM训练修正分支",
+      "parent": "原CondFlow v4 best_model_30k"
+    },
+    {
+      "id": "QSM-DUALRL-20261117-F05",
+      "aliases": [
+        "DUALRL-F05"
+      ],
+      "stage": "QSM-DUALRL-20261117",
+      "kind": "训练计划",
+      "meaning": "有mag，CFM加可微终点奖励",
+      "parent": "原CondFlow v4 best_model_30k"
+    },
+    {
+      "id": "QSM-DUALRL-20261117-F06",
+      "aliases": [
+        "DUALRL-F06"
+      ],
+      "stage": "QSM-DUALRL-20261117",
+      "kind": "训练计划",
+      "meaning": "有mag，CFM加SDE分组PPO奖励",
+      "parent": "原CondFlow v4 best_model_30k"
+    }
+  ]
+}
