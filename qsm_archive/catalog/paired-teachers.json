@@ -1,0 +1,69 @@
+{
+  "family": "paired-teachers",
+  "description": "Raw-echo Gram representation; time balancing; static and dynamic physics teachers; paired versus absolute conditional flow. Compare each procedure with its own frozen parent.",
+  "experiment_ids": "FLOW-RAW, FLOW-TIME, FLOW-TEACHER, FLOW-DYNAMIC, FLOW-PAIR",
+  "source_files": {
+    "research/raw_echo_flow_20261107/echo_gram.py": {
+      "original_sha256": "c9040ed3c036749e74c0fa7ca488454785abc2aa1a28c89eecea01621b32681a",
+      "published_sha256": "c9040ed3c036749e74c0fa7ca488454785abc2aa1a28c89eecea01621b32681a"
+    },
+    "research/raw_echo_flow_20261107/state_echo_math.py": {
+      "original_sha256": "70d35b0d7ac5b9a1b8d66edeb3fb236d14f9209e9a2a22ed017bd017d7323d12",
+      "published_sha256": "70d35b0d7ac5b9a1b8d66edeb3fb236d14f9209e9a2a22ed017bd017d7323d12"
+    },
+    "research/raw_echo_flow_20261107/train_direct.py": {
+      "original_sha256": "92b911c4aeaf36b8c938f1fc6599a9fbfb08fe2d4e7e44572717f0df91a7c359",
+      "published_sha256": "92b911c4aeaf36b8c938f1fc6599a9fbfb08fe2d4e7e44572717f0df91a7c359"
+    },
+    "research/real_echo_interventions_r1_20261107/echo_intervention.py": {
+      "original_sha256": "3efb1d94723109a92da41bce8cfb4629667ff6474cfba5d7a5cf79a3d666767a",
+      "published_sha256": "3efb1d94723109a92da41bce8cfb4629667ff6474cfba5d7a5cf79a3d666767a"
+    },
+    "research/real_echo_interventions_r1_20261107/deterministic_alias.py": {
+      "original_sha256": "f60dd343f5818aac524cbadffad44f14c10dd169244a2dc7ac5d7d3fd2b09e16",
+      "published_sha256": "f60dd343f5818aac524cbadffad44f14c10dd169244a2dc7ac5d7d3fd2b09e16"
+    },
+    "research/flow_time_balance_20261107/time_schedule.py": {
+      "original_sha256": "0f575e6de26f0f630f9d0f6f7cd9cc6b108673bde9f2a2fc96b8bf18d3580eab",
+      "published_sha256": "0f575e6de26f0f630f9d0f6f7cd9cc6b108673bde9f2a2fc96b8bf18d3580eab"
+    },
+    "research/flow_time_balance_20261107/train_balanced.py": {
+      "original_sha256": "caf96b80c1753cbea78613ed7b72b260026f71e075097951cba09af08e8fac77",
+      "published_sha256": "caf96b80c1753cbea78613ed7b72b260026f71e075097951cba09af08e8fac77"
+    },
+    "research/flow_quality_teacher_20261107/teacher_model.py": {
+      "original_sha256": "a2d1e69945b9fa2c6eff61bb2e784ab7d120bc493e33bf7f5e40c93162ed3611",
+      "published_sha256": "a2d1e69945b9fa2c6eff61bb2e784ab7d120bc493e33bf7f5e40c93162ed3611"
+    },
+    "research/flow_quality_teacher_20261107/teacher_training.py": {
+      "original_sha256": "b0dca1a0553abcb0cb26cb8469708eab5fe7a801b3966319af3d2581758b6c3f",
+      "published_sha256": "b0dca1a0553abcb0cb26cb8469708eab5fe7a801b3966319af3d2581758b6c3f"
+    },
+    "research/flow_quality_teacher_20261107/orientation.py": {
+      "original_sha256": "e8beb0425aa9397832af86eb08d5272761e3367ff2ce0e80e3628dbd8e105031",
+      "published_sha256": "e8beb0425aa9397832af86eb08d5272761e3367ff2ce0e80e3628dbd8e105031"
+    },
+    "research/flow_dynamic_physics_20261108/dynamic_teacher.py": {
+      "original_sha256": "21003acd3104b71d7476b4b601b6f731cbd38d451e3c445b26da5b68881f54f3",
+      "published_sha256": "21003acd3104b71d7476b4b601b6f731cbd38d451e3c445b26da5b68881f54f3"
+    },
+    "research/flow_dynamic_cfm_20261108/training.py": {
+      "original_sha256": "e96755a02608dae1048917146c9027eb49d28cffbdfcb19a25bae6798e6c509d",
+      "published_sha256": "e96755a02608dae1048917146c9027eb49d28cffbdfcb19a25bae6798e6c509d"
+    },
+    "research/flow_dynamic_cfm_20261108/evaluation_core.py": {
+      "original_sha256": "d19abacb58c8824bf04eeacffb7555418e20b69492faa6ed1c8f6765d36a057e",
+      "published_sha256": "d19abacb58c8824bf04eeacffb7555418e20b69492faa6ed1c8f6765d36a057e"
+    },
+    "research/flow_paired_cfm_20261108/train_paired.py": {
+      "original_sha256": "1241a999235d2b4ed462b88b5b7a2d840e0416e1ad697a650a05911696ade103",
+      "published_sha256": "1241a999235d2b4ed462b88b5b7a2d840e0416e1ad697a650a05911696ade103"
+    },
+    "research/flow_quality_teacher_20261107/reference_budget.py": {
+      "original_sha256": "8c2f97cc42bca140ee30091703976cb4e8d82093d7437d0a47d2c1bfaff0fa5f",
+      "published_sha256": "8c2f97cc42bca140ee30091703976cb4e8d82093d7437d0a47d2c1bfaff0fa5f"
+    }
+  },
+  "aggregate_tables": {},
+  "checkpoint_identities": {}
+}
