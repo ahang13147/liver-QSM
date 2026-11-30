@@ -10,5 +10,6 @@
 | 物理展开 E1、EC1-N 和双路线里的 N00 | [N00 上游](https://github.com/ahang13147/liver-QSM/blob/research/unrolled-n00/qsm_archive/catalog/unrolled-n00.md) · [N 与 Flow 控制器](https://github.com/ahang13147/liver-QSM/blob/research/dualrl/qsm_archive/catalog/dualrl.md) |
 | 组织门控、物理初值、残差监督、随噪声强度调整的零注入约束 | [GAB](https://github.com/ahang13147/liver-QSM/blob/research/gab/qsm_archive/catalog/gab.md) · [PIA](https://github.com/ahang13147/liver-QSM/blob/research/pia/qsm_archive/catalog/pia.md) · [RPS](https://github.com/ahang13147/liver-QSM/blob/research/rps/qsm_archive/catalog/rps.md) · [GON](https://github.com/ahang13147/liver-QSM/blob/research/gon/qsm_archive/catalog/gon.md) |
 | 真实形态 phantom 的生成、训练与推理几何修订 | [Phantom 修复分支](https://github.com/ahang13147/liver-QSM/tree/research/phantom-repairs) |
+| 肝脏分割、逐回波相位肝内重新拟合、LBV、GAB-ON 与原版 CondFlow 双路反演 | [肝内相位优先工作流](https://github.com/ahang13147/liver-QSM/tree/research/liver-phase-first/qsm_archive/liver-phase-first) |
 
 临床数据的已知增量可以评估模型保留弱对比的能力；真实人体的绝对磁化率仍缺乏金标准。各模型在仿真真值上的绝对误差、已知增量的恢复程度和零注入换噪声后的假变化分别统计。患者级图像、病例列表及第三方重建软件请使用实验室获授权的数据与软件包。
