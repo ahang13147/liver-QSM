@@ -1,0 +1,109 @@
+{
+  "family": "endpoint-physics",
+  "description": "Endpoint training with counterfactual labels, contrast and stability variants, operator-aware continuation and whole-volume physics controls. The raw-echo, data and teacher branches below cover separate training variables.",
+  "experiment_ids": "FLOW-V2, FLOW-V3, FLOW-V4STAB, FLOW-V5, LEGACY-UPSTREAM, LEGACY-SELF",
+  "source_files": {
+    "research/flow_v2_20261105/v2_model.py": {
+      "original_sha256": "dcfb97e9bc2e45b25fd29b070c8280cd2c1cf44edce5f9f84ced7a0e19ecd720",
+      "published_sha256": "dcfb97e9bc2e45b25fd29b070c8280cd2c1cf44edce5f9f84ced7a0e19ecd720"
+    },
+    "research/flow_v2_20261105/v2_physics.py": {
+      "original_sha256": "e9a02987ee9d9bc036e7d16380635ac22b54e32e63d1217ef76842894261d83c",
+      "published_sha256": "e9a02987ee9d9bc036e7d16380635ac22b54e32e63d1217ef76842894261d83c"
+    },
+    "research/flow_v2_20261105/v2_loss.py": {
+      "original_sha256": "e770f834143e04e77156bbd2190335253667801b2692d667415ee454b1d5570d",
+      "published_sha256": "e770f834143e04e77156bbd2190335253667801b2692d667415ee454b1d5570d"
+    },
+    "research/flow_v2_20261105/v2_data.py": {
+      "original_sha256": "224c34c069bbc4896d7f8d3a4909540069e16416d5b9ebe6a6d15503bd1a1a09",
+      "published_sha256": "224c34c069bbc4896d7f8d3a4909540069e16416d5b9ebe6a6d15503bd1a1a09"
+    },
+    "research/flow_v2_20261105/counterfactual_data.py": {
+      "original_sha256": "e1b07665f0a54897f12e92ddd1450405827db8f3c11cb1acaf901a8d652ca72c",
+      "published_sha256": "e1b07665f0a54897f12e92ddd1450405827db8f3c11cb1acaf901a8d652ca72c"
+    },
+    "research/flow_v2_20261105/train_v2.py": {
+      "original_sha256": "b615376ba1a5cbb0096d374f332b2c06637603424b4c1dd78f128388da83e82c",
+      "published_sha256": "b615376ba1a5cbb0096d374f332b2c06637603424b4c1dd78f128388da83e82c"
+    },
+    "research/flow_v2_20261105/train_counterfactual.py": {
+      "original_sha256": "12999dcc96f321f5bf9d2d4d12b5621d6225f083ce0df2fd2699451c3e063f82",
+      "published_sha256": "12999dcc96f321f5bf9d2d4d12b5621d6225f083ce0df2fd2699451c3e063f82"
+    },
+    "research/flow_v3_contrast_20261106/contrast_objective.py": {
+      "original_sha256": "c341e4de8869e1d81d611417638974f990f3c45aff6423b60b5e452a45b6faa3",
+      "published_sha256": "c341e4de8869e1d81d611417638974f990f3c45aff6423b60b5e452a45b6faa3"
+    },
+    "research/flow_v3_contrast_20261106/train_contrast.py": {
+      "original_sha256": "f63631765f872db8ba25f8a805c95db15e7af850473d71f2509f032386665dad",
+      "published_sha256": "f63631765f872db8ba25f8a805c95db15e7af850473d71f2509f032386665dad"
+    },
+    "research/flow_v4_stability_20261106/contrast_objective.py": {
+      "original_sha256": "1f2393eea717d4f085ffcbface28a2ec22be6f3f6d78d969f3606449d973372e",
+      "published_sha256": "1f2393eea717d4f085ffcbface28a2ec22be6f3f6d78d969f3606449d973372e"
+    },
+    "research/flow_v4_stability_20261106/train_stability.py": {
+      "original_sha256": "18cdd837535853fb76355382c2658aa00b3aa241877d49ab0a20005693791db8",
+      "published_sha256": "18cdd837535853fb76355382c2658aa00b3aa241877d49ab0a20005693791db8"
+    },
+    "research/flow_v5_operator_20261107/operator_model.py": {
+      "original_sha256": "69a35192ee89b7520553f0500c735de1204a7c15a6aa0d54225de34632d5fc22",
+      "published_sha256": "69a35192ee89b7520553f0500c735de1204a7c15a6aa0d54225de34632d5fc22"
+    },
+    "research/flow_v5_operator_20261107/operator_layer.py": {
+      "original_sha256": "28970125405075a458f3b9cddbda865a52f24965430f6effae3bc6bfd75b1c67",
+      "published_sha256": "28970125405075a458f3b9cddbda865a52f24965430f6effae3bc6bfd75b1c67"
+    },
+    "research/flow_v5_operator_r1_20261107/operator_model.py": {
+      "original_sha256": "8483cb73693172b258f37137e2c849d2b100ad1dd4f34f6d0eac82084973dfbd",
+      "published_sha256": "8483cb73693172b258f37137e2c849d2b100ad1dd4f34f6d0eac82084973dfbd"
+    },
+    "research/flow_v5_operator_r1_20261107/operator_layer.py": {
+      "original_sha256": "7def9a8ebdebe003602dd25538df44d44996598d7a2b79103ffed9e0d7b212c6",
+      "published_sha256": "7def9a8ebdebe003602dd25538df44d44996598d7a2b79103ffed9e0d7b212c6"
+    },
+    "research/flow_v5_operator_r1_20261107/train_operator.py": {
+      "original_sha256": "1ec749575b6634f21db2a31b5281c4730c8682ca8d0beb5a13a083f84da99019",
+      "published_sha256": "1ec749575b6634f21db2a31b5281c4730c8682ca8d0beb5a13a083f84da99019"
+    },
+    "research/upstream_physics_20261105/projected_physics.py": {
+      "original_sha256": "805fee93f7e2ceec94b2fbc298d30d12530352408005737dcb59232006e09f18",
+      "published_sha256": "805fee93f7e2ceec94b2fbc298d30d12530352408005737dcb59232006e09f18"
+    },
+    "research/upstream_physics_20261105/whole_volume_model.py": {
+      "original_sha256": "a7b07436d9e7766c76ce409431d5655d3c1335854460acf0a5d4d705f14d2b00",
+      "published_sha256": "a7b07436d9e7766c76ce409431d5655d3c1335854460acf0a5d4d705f14d2b00"
+    },
+    "research/upstream_alias_20261105/projected_physics.py": {
+      "original_sha256": "805fee93f7e2ceec94b2fbc298d30d12530352408005737dcb59232006e09f18",
+      "published_sha256": "805fee93f7e2ceec94b2fbc298d30d12530352408005737dcb59232006e09f18"
+    },
+    "research/upstream_alias_20261105/whole_volume_model.py": {
+      "original_sha256": "a7b07436d9e7766c76ce409431d5655d3c1335854460acf0a5d4d705f14d2b00",
+      "published_sha256": "a7b07436d9e7766c76ce409431d5655d3c1335854460acf0a5d4d705f14d2b00"
+    },
+    "research/upstream_calibrated_20261105/projected_physics.py": {
+      "original_sha256": "805fee93f7e2ceec94b2fbc298d30d12530352408005737dcb59232006e09f18",
+      "published_sha256": "805fee93f7e2ceec94b2fbc298d30d12530352408005737dcb59232006e09f18"
+    },
+    "research/upstream_calibrated_20261105/whole_volume_model.py": {
+      "original_sha256": "a7b07436d9e7766c76ce409431d5655d3c1335854460acf0a5d4d705f14d2b00",
+      "published_sha256": "a7b07436d9e7766c76ce409431d5655d3c1335854460acf0a5d4d705f14d2b00"
+    },
+    "research/real_selfsupervised_20261104/adaptation_model.py": {
+      "original_sha256": "4e9ed33b62fb2cd1cc2703f0c14524096067e3b6319636b57d81361f4b2feb00",
+      "published_sha256": "4e9ed33b62fb2cd1cc2703f0c14524096067e3b6319636b57d81361f4b2feb00"
+    },
+    "research/real_selfsupervised_20261104/physics.py": {
+      "original_sha256": "f8844ea6f9742602dfa9051df5393bde9bd0073bcc067b7636f3332af2010dd8",
+      "published_sha256": "f8844ea6f9742602dfa9051df5393bde9bd0073bcc067b7636f3332af2010dd8"
+    },
+    "research/real_selfsupervised_20261104/physics_v2.py": {
+      "original_sha256": "5be586f5f51a5812697fb8158a6d8f2eee34c63c490510b0aee6237eecdeaf24",
+      "published_sha256": "5be586f5f51a5812697fb8158a6d8f2eee34c63c490510b0aee6237eecdeaf24"
+    }
+  },
+  "aggregate_tables": {},
+  "checkpoint_identities": {}
+}
