@@ -1,0 +1,70 @@
+{
+  "version": "background-geometry-v1-20261113",
+  "arms": [
+    "E1",
+    "E2",
+    "E3"
+  ],
+  "seeds": [
+    26111251,
+    26111252
+  ],
+  "steps": 2000,
+  "learning_rate": 0.0001,
+  "minimum_learning_rate": 1e-05,
+  "ema_decay": 0.99,
+  "background_mu": 0.1,
+  "delta_weight": 2.2739712497208644,
+  "dc_weight": 0.1,
+  "baseline": "E0 reuses N2 with original L parents and unchanged common synthetic / real sampling",
+  "architecture": "E1 original L; E2/E3 three shared steps with profiled harmonic background, corrected dipole gradient and corrected field CNN channel; same parameters and initial Tikhonov",
+  "new_data_probability": 0.5,
+  "train_worlds_per_patient": 12,
+  "validation_worlds_per_patient": 4,
+  "conditions": [
+    "clean",
+    "noise",
+    "background",
+    "both"
+  ],
+  "amplitudes_absolute_ppm": [
+    0.02,
+    0.05,
+    0.1,
+    0.3,
+    0.6
+  ],
+  "train_cases": 1152,
+  "validation_cases": 192,
+  "train_patients": 8,
+  "validation_patients": 4,
+  "storage": "Immutable full-FOV world arrays plus signed amplitude/condition descriptors; 3 susceptibility versions x 4 conditions per world. Input and label arrays stored separately. No spatial reduction.",
+  "noise_sigma_ppm": [
+    0.003,
+    0.03
+  ],
+  "background_rms_ppm": [
+    0.005,
+    0.04
+  ],
+  "training_padding": 2,
+  "validation_padding": 3,
+  "benchmark_manifest_sha256": "f1f73b4e801cf2f4fed1fcadbdbc69de8651f4f88eeaee9eca912f49cd64f54b",
+  "evaluation_per_final_variant": {
+    "regression": 62,
+    "old_validation": 54,
+    "real_pairs": 480,
+    "geometry_validation": 192
+  },
+  "geometry_controls": [
+    "N2_s26111251",
+    "N2_s26111252",
+    "R0_mean2_s26111251",
+    "xQSM_s26111252"
+  ],
+  "checkpoint": "fixed_final_EMA",
+  "sealed_scored": false,
+  "automatic_expansion": false,
+  "local_computer_required": false,
+  "scope": "Six new training runs and matched controls. No signal-level preprocessing change or distillation in this queue."
+}

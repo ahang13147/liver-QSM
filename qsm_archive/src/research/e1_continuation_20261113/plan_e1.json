@@ -1,0 +1,54 @@
+{
+  "version": "e1-continuation-20261113",
+  "arms": [
+    "C",
+    "N",
+    "R",
+    "NR"
+  ],
+  "seeds": [
+    26111251,
+    26111252
+  ],
+  "short_steps": 2000,
+  "long_steps": 30000,
+  "control_milestones": [
+    2000,
+    10000,
+    30000
+  ],
+  "parent": "fixed E1 final EMA per seed",
+  "initial_lr": 5e-05,
+  "short_final_lr": 1e-05,
+  "long_final_lr": 2e-06,
+  "ema_decay": 0.99,
+  "delta_weight": 2.2739712497208644,
+  "synthetic_geometry_probability": {
+    "C": 0.5,
+    "N": 0.5,
+    "R": 0.25,
+    "NR": 0.25
+  },
+  "replay_corruption": "Independent noise kind, sigma and background gain on full original geometry; shared paired corruption",
+  "noise_estimator": "Input-only MAD at voxel lags 1,2,4; nonnegative log-ratio calibration on training patients only",
+  "calibration_lags": [
+    1,
+    2,
+    4
+  ],
+  "calibration_max_gain": 8.0,
+  "calibration_ridge": 0.01,
+  "benchmark_manifest_sha256": "f1f73b4e801cf2f4fed1fcadbdbc69de8651f4f88eeaee9eca912f49cd64f54b",
+  "evaluation": {
+    "regression": 62,
+    "validation": 54,
+    "real_pairs": 480,
+    "geometry": 192
+  },
+  "gpu0": "C only: two seeds interleaved by fixed milestone",
+  "gpu1": "N,R,NR two seeds each",
+  "checkpoint_selection": "fixed milestones; no metric-driven stopping or selection",
+  "automatic_expansion": false,
+  "sealed_scored": false,
+  "local_computer_required": false
+}

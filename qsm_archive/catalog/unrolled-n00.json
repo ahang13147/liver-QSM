@@ -1,0 +1,104 @@
+{
+  "family": "unrolled-n00",
+  "description": "Mixed field/magnitude reconstruction; noise and background handling; known increments; background geometry E1 and EC1 continuation. The N00 controller comparator freezes EC1-N; NB3-N is a different earlier experiment.",
+  "experiment_ids": "FM2, NB3, RI1, RI2, BG1, EC1",
+  "source_files": {
+    "research/fieldmag_round2_20261112/models_r2.py": {
+      "original_sha256": "3b66997c11edbd78f3be0b69690cc67b3791dacc3083f8f395b519ade0384e84",
+      "published_sha256": "3b66997c11edbd78f3be0b69690cc67b3791dacc3083f8f395b519ade0384e84"
+    },
+    "research/fieldmag_round2_20261112/train_r2.py": {
+      "original_sha256": "f860d5bd56160a46bcb892ba5c45e899f5d20cdf39c1bdf1b2796e8f84ae026e",
+      "published_sha256": "f860d5bd56160a46bcb892ba5c45e899f5d20cdf39c1bdf1b2796e8f84ae026e"
+    },
+    "research/real_increment_pilot_20261112/ri_data.py": {
+      "original_sha256": "b1421523081e4dc643076a9dc9298c909cd819a47c16188ddec74b19aecea40b",
+      "published_sha256": "b1421523081e4dc643076a9dc9298c909cd819a47c16188ddec74b19aecea40b"
+    },
+    "research/real_increment_pilot_20261112/train_ri.py": {
+      "original_sha256": "28bd2935c20837251bc5ba571bd13d97d37817b5b594de58b30904308681242c",
+      "published_sha256": "28bd2935c20837251bc5ba571bd13d97d37817b5b594de58b30904308681242c"
+    },
+    "research/real_increment_mechanism_r2_20261112/loss_ni.py": {
+      "original_sha256": "f52cd695ff5ae90f40f60011d6c9d9e42c0c274b952a161cad6cf1d6831226af",
+      "published_sha256": "f52cd695ff5ae90f40f60011d6c9d9e42c0c274b952a161cad6cf1d6831226af"
+    },
+    "research/real_increment_mechanism_r2_20261112/train_ni.py": {
+      "original_sha256": "d1f764329df2cc40b009b62cdb53ed8002cef11fc3cbd7058b443a38899b3049",
+      "published_sha256": "d1f764329df2cc40b009b62cdb53ed8002cef11fc3cbd7058b443a38899b3049"
+    },
+    "research/background_geometry_20261113/model_bg.py": {
+      "original_sha256": "2a9b444d9950dbf6463c4136aee6f9e40a62ca1c98d2e893299b033c79600096",
+      "published_sha256": "2a9b444d9950dbf6463c4136aee6f9e40a62ca1c98d2e893299b033c79600096"
+    },
+    "research/background_geometry_20261113/data_bg.py": {
+      "original_sha256": "153b6c39358a21a5d350012aa0251ba12cda35cda4e71ea5ce57e765304a765e",
+      "published_sha256": "153b6c39358a21a5d350012aa0251ba12cda35cda4e71ea5ce57e765304a765e"
+    },
+    "research/background_geometry_20261113/train_bg.py": {
+      "original_sha256": "7709e8455b5e17f6e6c548196fca388587ca05896856f21947f7093130cb9059",
+      "published_sha256": "7709e8455b5e17f6e6c548196fca388587ca05896856f21947f7093130cb9059"
+    },
+    "research/e1_continuation_20261113/model_e1.py": {
+      "original_sha256": "150972c6a5f2f92daf538091f0fbe49fe0d19e55a0f7f84d236411ed4b056684",
+      "published_sha256": "150972c6a5f2f92daf538091f0fbe49fe0d19e55a0f7f84d236411ed4b056684"
+    },
+    "research/e1_continuation_20261113/data_e1.py": {
+      "original_sha256": "9cf6e7d9b3c0e120ede6e0155d3dc48911e5e427dcf806228915a61ab57f3848",
+      "published_sha256": "9cf6e7d9b3c0e120ede6e0155d3dc48911e5e427dcf806228915a61ab57f3848"
+    },
+    "research/e1_continuation_20261113/train_e1.py": {
+      "original_sha256": "8590b0bc0a5a6b577f41b895e62d7c4dca2e673eac443adbafb3e239b864152f",
+      "published_sha256": "8590b0bc0a5a6b577f41b895e62d7c4dca2e673eac443adbafb3e239b864152f"
+    },
+    "research/e1_continuation_20261113/noise_e1.py": {
+      "original_sha256": "81b25fa30491cbaedbdbc13a68a8b7f40eff2204bcce7e387b8776194b28039e",
+      "published_sha256": "81b25fa30491cbaedbdbc13a68a8b7f40eff2204bcce7e387b8776194b28039e"
+    },
+    "research/fieldmag_round2_20261112/r2_common.py": {
+      "original_sha256": "7c3d2ebafac2b2aa716a274c58e2f6fbba56026d32516ed198ef2a0e0b3e4d4d",
+      "published_sha256": "7c3d2ebafac2b2aa716a274c58e2f6fbba56026d32516ed198ef2a0e0b3e4d4d"
+    },
+    "research/fieldmag_round2_20261112/plan_r2.json": {
+      "original_sha256": "88c92e0513dc49d96056860bb42fa752f69949eaef6e3ca57b3fb9662d1388dc",
+      "published_sha256": "88c92e0513dc49d96056860bb42fa752f69949eaef6e3ca57b3fb9662d1388dc"
+    },
+    "research/real_increment_pilot_20261112/ri_common.py": {
+      "original_sha256": "2dd8ef01fa3f6c1e8abd20b580a4b49b0780c7c57f832c8dff296a7755953eb6",
+      "published_sha256": "2dd8ef01fa3f6c1e8abd20b580a4b49b0780c7c57f832c8dff296a7755953eb6"
+    },
+    "research/real_increment_pilot_20261112/plan_ri.json": {
+      "original_sha256": "a2706871b721ea50f13c675c26244f933022d8d80c37170ec40b4f310974cc62",
+      "published_sha256": "a2706871b721ea50f13c675c26244f933022d8d80c37170ec40b4f310974cc62"
+    },
+    "research/real_increment_mechanism_r2_20261112/common_ni.py": {
+      "original_sha256": "cd9f81002d235421b1e67c6abf60165df6278e1ddc58ef9e8a7f99437e7f3b18",
+      "published_sha256": "cd9f81002d235421b1e67c6abf60165df6278e1ddc58ef9e8a7f99437e7f3b18"
+    },
+    "research/real_increment_mechanism_r2_20261112/plan_ni.json": {
+      "original_sha256": "a46a130db89f959d3e1555fe36c87521cc51eea9dc4c61ac686d031bde04c715",
+      "published_sha256": "a46a130db89f959d3e1555fe36c87521cc51eea9dc4c61ac686d031bde04c715"
+    },
+    "research/background_geometry_20261113/common_bg.py": {
+      "original_sha256": "c7ee314d21ac2647d7161bd30ee1aa2044169f2a4995ef4f8b642e89fcb8e5b1",
+      "published_sha256": "c7ee314d21ac2647d7161bd30ee1aa2044169f2a4995ef4f8b642e89fcb8e5b1"
+    },
+    "research/background_geometry_20261113/plan_bg.json": {
+      "original_sha256": "dccf372754b64e45e62aca53c29ea7ad58c7ddc0abea959620b6edfbe113dcd8",
+      "published_sha256": "dccf372754b64e45e62aca53c29ea7ad58c7ddc0abea959620b6edfbe113dcd8"
+    },
+    "research/e1_continuation_20261113/common_e1.py": {
+      "original_sha256": "74f6f5177650a4c59399b17d79a7616e4188b1460ef29d40e00c09906f946176",
+      "published_sha256": "74f6f5177650a4c59399b17d79a7616e4188b1460ef29d40e00c09906f946176"
+    },
+    "research/e1_continuation_20261113/plan_e1.json": {
+      "original_sha256": "b5eb9f9a3c5fc3b52238409d615c4555843ff525540738b6949e9bd2add7e03b",
+      "published_sha256": "b5eb9f9a3c5fc3b52238409d615c4555843ff525540738b6949e9bd2add7e03b"
+    }
+  },
+  "aggregate_tables": {
+    "research/e1_continuation_20261113/analysis_20261114_0954/synthetic_seed_means_all.csv": 391,
+    "research/e1_continuation_20261113/analysis_20261114_0954/real_increment_seed_means_all.csv": 68
+  },
+  "checkpoint_identities": {}
+}

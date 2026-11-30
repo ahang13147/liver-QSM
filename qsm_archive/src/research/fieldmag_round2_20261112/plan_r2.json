@@ -1,0 +1,32 @@
+{
+  "version": "fieldmag-round2-20261112",
+  "benchmark_manifest_sha256": "f1f73b4e801cf2f4fed1fcadbdbc69de8651f4f88eeaee9eca912f49cd64f54b",
+  "input_images": ["local_field_ppm", "magnitude"],
+  "regression_cases_each": 62,
+  "sealed_evaluation": false,
+  "steps": 4000,
+  "seeds": [26111251,26111252],
+  "learning_rate": 0.0003,
+  "arms": ["E_long_control", "F_augmented_data", "G_zero_tkd_network", "H_roi_edge_loss"],
+  "controls": {
+    "E": "Existing D architecture and original 144 train cases; longer fixed training budget",
+    "F": "Same architecture/loss as E, augmented training data only",
+    "G": "Same data/loss as F; TKD initial state plus subtraction of magnitude-only zero-field response",
+    "H": "Same data/model as G; ROI-balanced increment loss and supervised finite-difference loss"
+  },
+  "augmented_worlds": 160,
+  "augmented_null_worlds": 16,
+  "augmented_seed_base": 711120000,
+  "shape": [64,64,48],
+  "training_forward_pad": 2,
+  "training_noise_sigma_ppm": [0,0.005,0.01,0.02],
+  "training_increment_amplitudes_ppm": [0.05,0.3,0.8],
+  "changes": ["signed susceptibility", "low contrast", "piecewise compartments", "blank source worlds", "independent or flat magnitude", "random voxel ratios and B0 tilt"],
+  "G_architecture_changes_coupled": true,
+  "H_loss_changes_coupled": true,
+  "loss_E_F_G": "masked absolute MSE on base and injection + full-mask increment MSE",
+  "loss_H": "absolute MSE + 0.1*(core increment MSE + 0.1*noncore increment MSE) + mean finite-difference MSE over 3 axes",
+  "checkpoint_policy": "Fixed final update only; no selection on regression or sealed scores",
+  "comparison_scope": "Development experiments; no clinical accuracy claim; all original benchmark arrays and metrics remain immutable",
+  "teacher_adapter_scope": "Nominal prior acquisition covariate from first pre-existing TRAIN acquisition; not measured echoes. Report native packet and local-field adapter separately."
+}
