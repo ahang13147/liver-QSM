@@ -1,0 +1,81 @@
+{
+  "family": "freeform-data",
+  "description": "Manufactured susceptibility objects and forward fields; simulated observation and nuisance layers; matched synthetic/real response interventions; contrast objective, repetition and response audits.",
+  "experiment_ids": "FLOW-SHAPE, FLOW-CONTRAST",
+  "source_files": {
+    "research/flow_freeform_phantoms_20261108/freeform.py": {
+      "original_sha256": "9e22bae3b50e86ea4dd2db05a7023075d9140717c7b9657dd7d7647e4b0c6eea",
+      "published_sha256": "9e22bae3b50e86ea4dd2db05a7023075d9140717c7b9657dd7d7647e4b0c6eea"
+    },
+    "research/flow_freeform_phantoms_20261108/physics_snapshot/physics.py": {
+      "original_sha256": "f8844ea6f9742602dfa9051df5393bde9bd0073bcc067b7636f3332af2010dd8",
+      "published_sha256": "f8844ea6f9742602dfa9051df5393bde9bd0073bcc067b7636f3332af2010dd8"
+    },
+    "research/flow_freeform_phantoms_20261108/physics_snapshot/physics_v2.py": {
+      "original_sha256": "5be586f5f51a5812697fb8158a6d8f2eee34c63c490510b0aee6237eecdeaf24",
+      "published_sha256": "5be586f5f51a5812697fb8158a6d8f2eee34c63c490510b0aee6237eecdeaf24"
+    },
+    "research/flow_freeform_observation_20261108/observation.py": {
+      "original_sha256": "33461f5ad2b90538ac76f3370df32738d1add2b7dd096c3232e8cfb3cc58f7af",
+      "published_sha256": "33461f5ad2b90538ac76f3370df32738d1add2b7dd096c3232e8cfb3cc58f7af"
+    },
+    "research/flow_freeform_worlds_20261108/worlds.py": {
+      "original_sha256": "cd2e3e70a25205ff92e2fcfe0d4874e43ad0d7a6df6522ce5807841c8bb380a6",
+      "published_sha256": "cd2e3e70a25205ff92e2fcfe0d4874e43ad0d7a6df6522ce5807841c8bb380a6"
+    },
+    "research/flow_freeform_worlds_20261108/worlds_r1.py": {
+      "original_sha256": "fb4279c9539526e0417a57f632f5de7fc85c651f01ed58c96202636730614394",
+      "published_sha256": "fb4279c9539526e0417a57f632f5de7fc85c651f01ed58c96202636730614394"
+    },
+    "research/flow_freeform_worlds_20261108/observation_packet.py": {
+      "original_sha256": "7beef5fe5b705bd4d55da3879fd96f450053d30d8e2e5021dcf8061557a61302",
+      "published_sha256": "7beef5fe5b705bd4d55da3879fd96f450053d30d8e2e5021dcf8061557a61302"
+    },
+    "research/flow_freeform_worlds_20261108/observation_adapter.py": {
+      "original_sha256": "320ea588b77def2ff0d19adafc90412465edfa6e8eddf972c86f7eb14094e81c",
+      "published_sha256": "320ea588b77def2ff0d19adafc90412465edfa6e8eddf972c86f7eb14094e81c"
+    },
+    "research/flow_freeform_training_20261108/bridge_objective.py": {
+      "original_sha256": "62b16ca651041bdb6bec3e0f9cd379708bb649c2c7b6b2c9a1eec5a73e8e5cf4",
+      "published_sha256": "62b16ca651041bdb6bec3e0f9cd379708bb649c2c7b6b2c9a1eec5a73e8e5cf4"
+    },
+    "research/flow_freeform_training_20261108/manufactured_data.py": {
+      "original_sha256": "3c346cc2e600308c06c55785bd0816fd02fc72dd2e2ee05e1f5992b4288d7f79",
+      "published_sha256": "3c346cc2e600308c06c55785bd0816fd02fc72dd2e2ee05e1f5992b4288d7f79"
+    },
+    "research/flow_freeform_training_20261108/matched_schedule.py": {
+      "original_sha256": "01f16b0a66eba4be17f932c8e1a72ac7c1950eedf286c42a0abc420befe8e9c4",
+      "published_sha256": "01f16b0a66eba4be17f932c8e1a72ac7c1950eedf286c42a0abc420befe8e9c4"
+    },
+    "research/flow_freeform_training_20261108/mixed_training.py": {
+      "original_sha256": "d1adf750fec0d85d4a6e7fec4689e96957e1f595ef2e6e155613dccffb712e37",
+      "published_sha256": "d1adf750fec0d85d4a6e7fec4689e96957e1f595ef2e6e155613dccffb712e37"
+    },
+    "research/flow_contrast_loss_r1_20261111/bridge_objective.py": {
+      "original_sha256": "62b16ca651041bdb6bec3e0f9cd379708bb649c2c7b6b2c9a1eec5a73e8e5cf4",
+      "published_sha256": "62b16ca651041bdb6bec3e0f9cd379708bb649c2c7b6b2c9a1eec5a73e8e5cf4"
+    },
+    "research/flow_contrast_loss_r1_20261111/manufactured_data.py": {
+      "original_sha256": "3c346cc2e600308c06c55785bd0816fd02fc72dd2e2ee05e1f5992b4288d7f79",
+      "published_sha256": "3c346cc2e600308c06c55785bd0816fd02fc72dd2e2ee05e1f5992b4288d7f79"
+    },
+    "research/flow_contrast_loss_r1_20261111/matched_schedule.py": {
+      "original_sha256": "01f16b0a66eba4be17f932c8e1a72ac7c1950eedf286c42a0abc420befe8e9c4",
+      "published_sha256": "01f16b0a66eba4be17f932c8e1a72ac7c1950eedf286c42a0abc420befe8e9c4"
+    },
+    "research/flow_contrast_loss_r1_20261111/mixed_training.py": {
+      "original_sha256": "35a4126b2eacb3160f6507d941abde564f68225d570d96e07dc60424fc5bf1a1",
+      "published_sha256": "35a4126b2eacb3160f6507d941abde564f68225d570d96e07dc60424fc5bf1a1"
+    },
+    "research/flow_freeform_repeat_r2_20261111/summary_core.py": {
+      "original_sha256": "866b97bb962d4c622d0057629eb8809b6132db4e6fbf8f3c8c5d28ef6e6c5646",
+      "published_sha256": "866b97bb962d4c622d0057629eb8809b6132db4e6fbf8f3c8c5d28ef6e6c5646"
+    },
+    "research/flow_native_progress_20261111/progress_core.py": {
+      "original_sha256": "e59cfb9d7834fb491aef5177cf7de7ee59e421c3f906d5584b9b5a03ce3be742",
+      "published_sha256": "e59cfb9d7834fb491aef5177cf7de7ee59e421c3f906d5584b9b5a03ce3be742"
+    }
+  },
+  "aggregate_tables": {},
+  "checkpoint_identities": {}
+}
