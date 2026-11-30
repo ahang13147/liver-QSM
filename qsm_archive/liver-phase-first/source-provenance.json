@@ -1,0 +1,32 @@
+{
+  "segment_liver.py": {
+    "published_sha256": "e2f0698b8d0f8e8c1b9d303d5383f66b32b6e34fda6d4d62aa5f353c85e6fc4d",
+    "source_sha256": "e2f0698b8d0f8e8c1b9d303d5383f66b32b6e34fda6d4d62aa5f353c85e6fc4d",
+    "adaptation": "Exact experiment source"
+  },
+  "prepare_fields.py": {
+    "published_sha256": "e5512156fbddaa7c5defa7be34bd55ddd12200ac480de2ae51833589d7fecd53",
+    "source_sha256": "e5512156fbddaa7c5defa7be34bd55ddd12200ac480de2ae51833589d7fecd53",
+    "adaptation": "Exact experiment source"
+  },
+  "field_numerics.py": {
+    "published_sha256": "64f98a9a7a30c79fbff6179d5da69b040d05ef3871548617dff139d1bd8d6950",
+    "source_sha256": "64f98a9a7a30c79fbff6179d5da69b040d05ef3871548617dff139d1bd8d6950",
+    "adaptation": "Exact experiment source"
+  },
+  "liver_spurs_graph.m": {
+    "published_sha256": "bccd0db968356f24643f28ec2e42da671e2e1249f62f2c22f712726f20f4729c",
+    "source_sha256": "bccd0db968356f24643f28ec2e42da671e2e1249f62f2c22f712726f20f4729c",
+    "adaptation": "Exact experiment source"
+  },
+  "flow_adapter.py": {
+    "published_sha256": "6163352ad07e7a92bac6cb54deb3a124db168abd6ac1b7189fcca69319602a66",
+    "source_sha256": "189822fde645bf397010f87dce96802d675d6e1ae0de082fc8d5990434fa7a80",
+    "adaptation": "Extracted the single-volume predictor from the experiment adapter. Replaced private cohort plumbing with an explicit package path and retained settings and digest validation."
+  },
+  "reconstruct_liver.py": {
+    "published_sha256": "cdefaec2572251273f4ce897c864dd7ddc72d5f3c170ecda95f1a971651d0893",
+    "source_sha256": "6daa22d5bef15dae6f712ae8de4320820b76fdd3faed2aef38e0c5cc010516b2",
+    "adaptation": "Selected model sources and weights are explicit path arguments; cohort-free CondFlow adapter included. Native-grid model inputs, transformations, scaling and precision are unchanged."
+  }
+}
