@@ -712,7 +712,7 @@ function main()
     CSV.write(joinpath(OUTPUT_ROOT, "index.csv"), index_df)
 
     elapsed_total = time() - t_start
-    println("\n" + "="^60)
+    println("\n" * "="^60)
     println("Done! $N_SAMPLES samples in $(round(elapsed_total, digits=1))s")
     println("Stats -> $stats_path")
     println("  phi_fitted:  mean=$(round(stats["phi_mean"], digits=4)), std=$(round(stats["phi_std"], digits=4))")

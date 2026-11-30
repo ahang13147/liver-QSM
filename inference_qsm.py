@@ -36,6 +36,165 @@ from train_qsm import UNet3D, UNet3DV2
 from train_qsm_v3 import ShallowResUNet
 
 
+def pretty_stats(stats):
+    """Round numeric stats for display while leaving lists/strings intact."""
+    out = {}
+    for k, v in stats.items():
+        if isinstance(v, (int, float)):
+            out[k] = round(v, 4)
+        else:
+            out[k] = v
+    return out
+
+
+def split_nifti_name(base_path, default_ext=".nii"):
+    path = Path(base_path)
+    name = path.name
+    if name.endswith(".nii.gz"):
+        return name[:-7], ".nii.gz"
+    return path.stem, path.suffix or default_ext
+
+
+def companion_nifti_path(base_path, suffix, default_ext=".nii"):
+    """Build a sidecar NIfTI path while preserving .nii/.nii.gz style."""
+    path = Path(base_path)
+    stem, ext = split_nifti_name(path, default_ext)
+    return str(path.with_name(f"{stem}{suffix}{ext}"))
+
+
+def make_body_mask(mag, threshold=0.0):
+    """Create a body-outline mask from the first-echo magnitude."""
+    mag0 = mag[..., 0] if mag.ndim == 4 else mag
+    positive = mag0[np.isfinite(mag0) & (mag0 > 0)]
+    if positive.size == 0:
+        return np.ones(mag0.shape, dtype=bool), 0.0
+    if threshold and threshold > 0:
+        thr = float(threshold)
+    else:
+        p99 = float(np.percentile(positive, 99))
+        p01 = float(np.percentile(positive, 1))
+        # Keep the outer body contour. A high threshold tracks only bright
+        # organs and creates holes in low-signal bowel/fat regions.
+        thr = max(0.02 * p99, p01)
+
+    mask = mag0 > thr
+    if mask.mean() < 0.001 and not (threshold and threshold > 0):
+        thr = float(np.percentile(positive, 1))
+        mask = mag0 > thr
+
+    try:
+        from scipy import ndimage as ndi
+    except ImportError:
+        return mask.astype(bool), thr
+
+    # Fill each axial slice first; abdominal signal voids are often open in 3D
+    # but should still be inside the inference/body mask.
+    filled = np.zeros_like(mask, dtype=bool)
+    for z in range(mask.shape[2]):
+        sl = ndi.binary_closing(mask[:, :, z], iterations=2)
+        filled[:, :, z] = ndi.binary_fill_holes(sl)
+    mask = ndi.binary_closing(filled, iterations=1)
+    labels, n = ndi.label(mask)
+    if n > 0:
+        sizes = ndi.sum(mask, labels, range(1, n + 1))
+        mask = labels == (int(np.argmax(sizes)) + 1)
+    mask = ndi.binary_fill_holes(mask)
+    mask = ndi.binary_dilation(mask, iterations=1)
+    return mask.astype(bool), thr
+
+
+def low_order_design(shape, mask, order="linear"):
+    coords = np.indices(shape, dtype=np.float32)
+    xs = []
+    for ax in range(3):
+        c = coords[ax]
+        vals = c[mask]
+        span = max(float(vals.max() - vals.min()), 1.0)
+        xs.append((c[mask] - float(vals.mean())) / span)
+    x, y, z = xs
+    cols = [np.ones_like(x), x, y, z]
+    if order == "quadratic":
+        cols.extend([x*x, y*y, z*z, x*y, x*z, y*z])
+    return np.stack(cols, axis=1)
+
+
+def correct_phi_background(phi, mask, mode="quadratic"):
+    """Remove scanner phase offset / smooth low-order background from phi."""
+    phi_corr = phi.copy()
+    if mode == "none":
+        return phi_corr, {"mode": mode}
+
+    active = mask & np.isfinite(phi_corr)
+    if active.sum() < 100:
+        return phi_corr, {"mode": mode, "warning": "too_few_mask_voxels"}
+
+    if mode == "median":
+        offset = float(np.median(phi_corr[active]))
+        phi_corr[active] -= offset
+        return phi_corr, {"mode": mode, "offset": offset}
+
+    if mode not in ("linear", "quadratic"):
+        raise ValueError(f"Unknown phi correction mode: {mode}")
+
+    median_offset = float(np.median(phi_corr[active]))
+    phi_corr[active] -= median_offset
+
+    A = low_order_design(phi.shape, active, mode)
+    b = phi_corr[active].astype(np.float64)
+    coef, *_ = np.linalg.lstsq(A.astype(np.float64), b, rcond=None)
+
+    coords = np.indices(phi.shape, dtype=np.float32)
+    vals = []
+    for ax in range(3):
+        c = coords[ax]
+        mvals = c[active]
+        span = max(float(mvals.max() - mvals.min()), 1.0)
+        vals.append((c - float(mvals.mean())) / span)
+    x, y, z = vals
+    fields = [np.ones_like(phi_corr), x, y, z]
+    if mode == "quadratic":
+        fields.extend([x*x, y*y, z*z, x*y, x*z, y*z])
+    bg = np.zeros_like(phi_corr, dtype=np.float32)
+    for cc, ff in zip(coef.astype(np.float32), fields):
+        bg += cc * ff
+    phi_corr[active] -= bg[active]
+    return phi_corr, {
+        "mode": mode,
+        "median_offset": median_offset,
+        "coefficients": [float(c) for c in coef],
+    }
+
+
+def calibrate_magnitude(mag, mask, mode="percentile", percentile=99.0, target=1.0):
+    """Put scanner-intensity magnitude onto the synthetic training scale."""
+    info = {"mode": mode}
+    if mode == "none":
+        return mag, info
+    if mode != "percentile":
+        raise ValueError(f"Unknown magnitude calibration mode: {mode}")
+
+    active = mask & np.isfinite(mag) & (mag > 0)
+    if active.sum() < 100:
+        info["warning"] = "too_few_positive_mask_voxels"
+        return mag, info
+
+    ref = float(np.percentile(mag[active], percentile))
+    if not np.isfinite(ref) or ref <= 1e-8:
+        info["warning"] = "invalid_percentile_reference"
+        info["reference"] = ref
+        return mag, info
+
+    scale = float(target) / ref
+    out = mag.astype(np.float32, copy=True) * scale
+    info.update({
+        "percentile": float(percentile),
+        "reference": ref,
+        "target": float(target),
+        "scale": scale,
+    })
+    return out, info
+
+
 # ===========================================================================
 # Sliding window inference
 # ===========================================================================
@@ -119,8 +278,8 @@ def sliding_window_inference(model, x, patch_size, norm_stats, overlap=0.5,
     positions = list(set(positions))
 
     n_pos = len(positions)
-    print(f"  Patches: {n_pos} ({px}×{py}×{pz}, "
-          f"stride {stride_x}×{stride_y}×{stride_z})")
+    print(f"  Patches: {n_pos} ({px}x{py}x{pz}, "
+          f"stride {stride_x}x{stride_y}x{stride_z})")
 
     # Process in batches
     buf_positions = []
@@ -202,6 +361,15 @@ def guided_filter_3d(guide, src, radius=3, eps=0.01):
     return q
 
 
+def run_model_full_volume(model, x_padded, norm_stats, device):
+    x_tensor = torch.from_numpy(x_padded[np.newaxis, ...]).to(device)
+    with torch.no_grad():
+        chi_padded = model(x_tensor).squeeze().cpu().numpy()
+    chi_mean = norm_stats.get("chi_mean", 0.0)
+    chi_std = norm_stats.get("chi_std", 1.0)
+    return chi_padded * chi_std + chi_mean
+
+
 # ===========================================================================
 # Main
 # ===========================================================================
@@ -221,13 +389,36 @@ def main():
                    help="Comma-separated echo times in ms (e.g. 2.3,4.6,6.9,9.2,11.5)")
     # Output
     p.add_argument("--output", type=str, required=True,
-                   help="Output χ map .nii")
+                   help="Output chi map .nii")
     # Inference
     p.add_argument("--overlap", type=float, default=0.875)
     p.add_argument("--batch_size", type=int, default=8)
     p.add_argument("--device", type=str, default="cuda")
+    p.add_argument("--inference_mode", type=str, default="auto",
+                   choices=["auto", "full", "sliding"],
+                   help="Use full-volume inference, sliding-window inference, or auto fallback")
+    p.add_argument("--patch_size", type=int, nargs=3, default=None,
+                   help="Sliding-window patch size; default uses checkpoint training patch size")
     p.add_argument("--save_fitted", action="store_true",
-                   help="Also save φ_fitted, W_fitted, R2*_fitted as .nii files")
+                   help="Also save phi_fitted, W_fitted, R2*_fitted as .nii files")
+    p.add_argument("--no_body_mask", action="store_true",
+                   help="Disable magnitude-derived body masking")
+    p.add_argument("--body_mask_threshold", type=float, default=0.0,
+                   help="Magnitude threshold for body mask; 0 means auto")
+    p.add_argument("--phi_correction", type=str, default="quadratic",
+                   choices=["none", "median", "linear", "quadratic"],
+                   help="Low-order correction applied to phi_fitted inside body mask")
+    p.add_argument("--mag_calibration", type=str, default="percentile",
+                   choices=["none", "percentile"],
+                   help="Rescale fitted magnitude before checkpoint normalisation")
+    p.add_argument("--mag_percentile", type=float, default=99.0,
+                   help="Body-mask percentile used when --mag_calibration=percentile")
+    p.add_argument("--mag_target", type=float, default=1.0,
+                   help="Target value for the selected magnitude percentile")
+    p.add_argument("--save_mask", dest="save_mask", action="store_true", default=True,
+                   help="Save inferred body mask next to output")
+    p.add_argument("--no_save_mask", dest="save_mask", action="store_false",
+                   help="Do not save inferred body mask")
     p.add_argument("--sharpen", action="store_true",
                    help="Post-process with guided filter (W_fitted as guide)")
     p.add_argument("--sharpen_radius", type=int, default=3,
@@ -245,7 +436,7 @@ def main():
     ckpt = torch.load(args.checkpoint, map_location=device)
     ckpt_args = ckpt.get("args", {})
     norm_stats = ckpt.get("norm_stats", {})
-    print(f"  Norm stats: {json.dumps({k: round(v,4) for k,v in norm_stats.items()}, indent=2)}")
+    print(f"  Norm stats: {json.dumps(pretty_stats(norm_stats), indent=2)}")
 
     # --- Build model (auto-detect V1/V2/V3) ---
     state_dict = ckpt.get("model", ckpt)
@@ -298,14 +489,36 @@ def main():
 
     Nx, Ny, Nz, Nte = mag.shape
     orig_shape = (Nx, Ny, Nz)
-    print(f"Volume: {Nx}×{Ny}×{Nz}, echoes: {Nte}")
+    print(f"Volume: {Nx}x{Ny}x{Nz}, echoes: {Nte}")
 
     # --- Step 1: Signal fitting ---
-    print("Step 1: Signal fitting (φ, W, R2*)...")
+    print("Step 1: Signal fitting (phi, W, R2*)...")
     phi_fitted, mag_fitted, r2s_fitted = fit_signal(mag, phs, np.array(tes_ms))
-    print(f"  φ_fitted  range: [{phi_fitted.min():.3f}, {phi_fitted.max():.3f}]")
+    print(f"  phi_fitted range: [{phi_fitted.min():.3f}, {phi_fitted.max():.3f}]")
     print(f"  W_fitted  range: [{mag_fitted.min():.3f}, {mag_fitted.max():.3f}]")
     print(f"  R2*_fitted range: [{r2s_fitted.min():.1f}, {r2s_fitted.max():.1f}]")
+
+    if args.no_body_mask:
+        body_mask = np.ones(orig_shape, dtype=bool)
+        mask_thr = 0.0
+    else:
+        body_mask, mask_thr = make_body_mask(mag, args.body_mask_threshold)
+    print(f"  Body mask: threshold={mask_thr:.3f}, fraction={body_mask.mean():.3f}")
+
+    phi_fitted, phi_info = correct_phi_background(
+        phi_fitted, body_mask, mode=args.phi_correction)
+    print(f"  Phi correction: {phi_info}")
+
+    phi_fitted[~body_mask] = 0.0
+    mag_fitted, mag_info = calibrate_magnitude(
+        mag_fitted, body_mask, mode=args.mag_calibration,
+        percentile=args.mag_percentile, target=args.mag_target)
+    print(f"  Magnitude calibration: {mag_info}")
+    mag_fitted[~body_mask] = 0.0
+    r2s_fitted[~body_mask] = 0.0
+    if body_mask.any():
+        print(f"  Corrected phi range: [{phi_fitted[body_mask].min():.3f}, {phi_fitted[body_mask].max():.3f}]")
+        print(f"  Calibrated W range: [{mag_fitted[body_mask].min():.3f}, {mag_fitted[body_mask].max():.3f}]")
 
     # --- Step 2: Normalise ---
     print("Step 2: Normalisation...")
@@ -323,48 +536,65 @@ def main():
     x = np.stack([phi_n, mag_n, r2s_n], axis=0).astype(np.float32)  # (3, Nx, Ny, Nz)
     x_padded, padding = pad_to_multiple_3d(x, multiple=16)
     Px, Py, Pz = x_padded.shape[1:]
-    print(f"Step 3: Padded to {Px}×{Py}×{Pz} (multiple of 16)")
+    print(f"Step 3: Padded to {Px}x{Py}x{Pz} (multiple of 16)")
 
-    # --- Step 4: Full-volume inference (no patches, no grid) ---
-    print("Step 4: Full-volume inference...")
-    x_tensor = torch.from_numpy(x_padded[np.newaxis, ...]).to(device)  # (1,3,H,W,D)
-    with torch.no_grad():
-        chi_padded = model(x_tensor).squeeze().cpu().numpy()  # (H,W,D)
-
-    # Denormalise output
-    chi_mean = norm_stats.get("chi_mean", 0.0)
-    chi_std  = norm_stats.get("chi_std", 1.0)
-    chi_padded = chi_padded * chi_std + chi_mean
+    # --- Step 4: Inference ---
+    patch_size = args.patch_size or ckpt_args.get("patch_size", [160, 160, 32])
+    if args.inference_mode == "sliding":
+        print("Step 4: Sliding-window inference...")
+        chi_padded = sliding_window_inference(
+            model, np.moveaxis(x_padded, 0, -1), tuple(patch_size), norm_stats,
+            overlap=args.overlap, batch_size=args.batch_size, device=device)
+    else:
+        print("Step 4: Full-volume inference...")
+        try:
+            chi_padded = run_model_full_volume(model, x_padded, norm_stats, device)
+        except RuntimeError as exc:
+            if args.inference_mode != "auto" or "out of memory" not in str(exc).lower():
+                raise
+            if device.type == "cuda":
+                torch.cuda.empty_cache()
+            print("  Full-volume inference ran out of memory; falling back to sliding-window inference.")
+            chi_padded = sliding_window_inference(
+                model, np.moveaxis(x_padded, 0, -1), tuple(patch_size), norm_stats,
+                overlap=args.overlap, batch_size=args.batch_size, device=device)
 
     # --- Step 5: Unpad ---
     chi_pred = unpad_3d(chi_padded, padding)
     chi_pred = chi_pred[:Nx, :Ny, :Nz]
+    chi_pred[~body_mask] = 0.0
     print(f"Step 5: Unpadded to {chi_pred.shape}")
 
     # --- Step 6: Optional guided filter sharpening ---
     if args.sharpen:
         print(f"Step 6: Guided filter (radius={args.sharpen_radius}, eps={args.sharpen_eps})...")
-        # Use raw TE1 magnitude as guide — sharp edges, no fitting smoothing
-        guide = mag[..., 0]  # (Nx,Ny,Nz) — first echo, pre-fitting
+        # Use raw TE1 magnitude as guide: sharp edges, no fitting smoothing.
+        guide = mag[..., 0]  # (Nx,Ny,Nz), first echo, pre-fitting
         chi_pred = guided_filter_3d(guide, chi_pred,
                                      radius=args.sharpen_radius,
                                      eps=args.sharpen_eps)
-        print(f"  After sharpen — χ range: [{chi_pred.min():.4f}, {chi_pred.max():.4f}] ppm")
+        chi_pred[~body_mask] = 0.0
+        print(f"  After sharpen chi range: [{chi_pred.min():.4f}, {chi_pred.max():.4f}] ppm")
 
     # --- Save ---
-    print(f"Saving χ map: {args.output}")
+    print(f"Saving chi map: {args.output}")
     out_nii = nib.Nifti1Image(chi_pred, affine=mag_nii.affine, header=mag_nii.header)
     nib.save(out_nii, args.output)
-    print(f"  χ range: [{chi_pred.min():.4f}, {chi_pred.max():.4f}] ppm")
+    print(f"  chi range: [{chi_pred.min():.4f}, {chi_pred.max():.4f}] ppm")
 
     # --- Optional: save fitted features ---
     if args.save_fitted:
         out_dir = str(Path(args.output).parent)
+        input_stem, _ = split_nifti_name(args.input_mag)
         for name, arr in [("phi_fitted", phi_fitted), ("mag_fitted", mag_fitted),
                           ("r2s_fitted", r2s_fitted)]:
-            p = os.path.join(out_dir, f"{Path(args.input_mag).stem}_{name}.nii")
-            nib.save(nib.Nifti1Image(arr, affine=mag_nii.affine), p)
+            p = os.path.join(out_dir, f"{input_stem}_{name}.nii")
+            nib.save(nib.Nifti1Image(arr, affine=mag_nii.affine, header=mag_nii.header), p)
             print(f"  Saved: {p}")
+    if args.save_mask:
+        mask_path = companion_nifti_path(args.output, "_body_mask")
+        nib.save(nib.Nifti1Image(body_mask.astype(np.float32), affine=mag_nii.affine, header=mag_nii.header), mask_path)
+        print(f"  Saved: {mask_path}")
 
     print("Done.")
 

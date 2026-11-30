@@ -53,6 +53,10 @@ def parse_args():
     p.add_argument("--weight_decay", type=float, default=1e-5)
     p.add_argument("--patch_size", type=int, nargs=3, default=[64, 64, 32])
     p.add_argument("--patches_per_volume", type=int, default=8)
+    p.add_argument("--steps_per_epoch", type=int, default=3000,
+                   help="Training patches sampled per epoch; set <=0 to use all volumes * patches_per_volume")
+    p.add_argument("--val_steps", type=int, default=300,
+                   help="Validation patches per epoch; set <=0 to use all validation volumes")
     p.add_argument("--num_workers", type=int, default=4)
     p.add_argument("--base_features", type=int, default=64)
     p.add_argument("--lambda_l1", type=float, default=1.0)
@@ -71,6 +75,8 @@ def parse_args():
     p.add_argument("--prefetch_factor", type=int, default=2)
     p.add_argument("--vertical_flip_prob", type=float, default=0.05)
     p.add_argument("--z_flip_prob", type=float, default=0.05)
+    p.add_argument("--min_mask_frac", type=float, default=0.05,
+                   help="Reject random training patches with less ROI mask than this fraction")
     return p.parse_args()
 
 
@@ -117,16 +123,19 @@ class FourierUp3d(nn.Module):
 
     def forward(self, x):
         # x: (B, C, H, W, D)
-        B, C, H, W, D = x.shape
-        H2, W2, D2 = H*2, W*2, D*2
-        # FFT → zero-pad centre → IFFT
-        x_fft = torch.fft.fftn(x, dim=(-3,-2,-1))
-        # Place frequencies in centre of larger grid
-        x_pad = torch.zeros(B, C, H2, W2, D2, dtype=torch.complex64, device=x.device)
-        h0, w0, d0 = (H2-H)//2, (W2-W)//2, (D2-D)//2
-        x_pad[:, :, h0:h0+H, w0:w0+W, d0:d0+D] = x_fft
-        x_up = torch.fft.ifftn(x_pad, dim=(-3,-2,-1)).real
-        return self.post(x_up)
+        out_dtype = x.dtype
+        with autocast(enabled=False):
+            x32 = x.float()
+            B, C, H, W, D = x32.shape
+            H2, W2, D2 = H*2, W*2, D*2
+            # FFT -> zero-pad centre -> IFFT. Keep this in float32 under AMP
+            # because complex half FFT is still experimental in PyTorch.
+            x_fft = torch.fft.fftn(x32, dim=(-3,-2,-1))
+            x_pad = torch.zeros(B, C, H2, W2, D2, dtype=torch.complex64, device=x.device)
+            h0, w0, d0 = (H2-H)//2, (W2-W)//2, (D2-D)//2
+            x_pad[:, :, h0:h0+H, w0:w0+W, d0:d0+D] = x_fft
+            x_up = torch.fft.ifftn(x_pad, dim=(-3,-2,-1)).real
+        return self.post(x_up.to(out_dtype))
 
 
 # ===========================================================================
@@ -200,9 +209,13 @@ class DipoleKernel(nn.Module):
         self.register_buffer("kernel",kernel)
 
     def forward(self,chi):
-        chi_fft=torch.fft.fftn(chi,dim=(-3,-2,-1))
-        phi_fft=self.kernel.to(chi.device)*chi_fft
-        return torch.fft.ifftn(phi_fft,dim=(-3,-2,-1)).real
+        out_dtype = chi.dtype
+        with autocast(enabled=False):
+            chi32 = chi.float()
+            chi_fft=torch.fft.fftn(chi32,dim=(-3,-2,-1))
+            phi_fft=self.kernel.to(chi.device)*chi_fft
+            phi=torch.fft.ifftn(phi_fft,dim=(-3,-2,-1)).real
+        return phi.to(out_dtype)
 
 
 # ===========================================================================
@@ -228,33 +241,52 @@ def tv3d(x):
 class SynthDS(Dataset):
     def __init__(
         self, data_dir, index_df, norm_stats, patch_size, n_patches,
-        training=True, vertical_flip_prob=0.05, z_flip_prob=0.05
+        training=True, vertical_flip_prob=0.05, z_flip_prob=0.05,
+        steps_per_epoch=None, min_mask_frac=0.05
     ):
         self.dir = Path(data_dir)
         self.ns = norm_stats
         self.ps = patch_size
-        self.np = n_patches
+        self.np = max(1, int(n_patches))
         self.training = training
         self.vertical_flip_prob = vertical_flip_prob
         self.z_flip_prob = z_flip_prob
+        self.min_mask_frac = min_mask_frac
         self.samples = [sid for _,row in index_df.iterrows()
                         if (self.dir/(sid:=row["sample_id"])/"chi_gt.nii.gz").exists()]
         first = self._load(self.samples[0],"chi_gt.nii.gz")
         self.vs = first.shape
-        print(f"SynthDS: {len(self.samples)} samples, vol={self.vs}")
+        full_len = len(self.samples) * self.np if training else len(self.samples)
+        self.epoch_len = full_len if not steps_per_epoch or steps_per_epoch <= 0 else int(steps_per_epoch)
+        print(f"SynthDS: {len(self.samples)} samples, vol={self.vs}, steps={self.epoch_len}")
     def _load(self,sid,fn):
         return np.asarray(nib.load(str(self.dir/sid/fn)).dataobj,dtype=np.float32)
     def _all(self,sid):
         return {k:self._load(sid,k+".nii.gz") for k in
                 ["phi_fitted","mag_fitted","r2s_fitted","chi_gt","phi_local","roi_mask"]}
-    def __len__(self): return self.np
+    def __len__(self):
+        return self.epoch_len
+
     def __getitem__(self,idx):
-        sid = random.choice(self.samples)
+        if self.training:
+            sid = random.choice(self.samples)
+        else:
+            sid = self.samples[idx % len(self.samples)]
         d = self._all(sid)
         px,py,pz = self.ps
-        sx=random.randint(0,max(0,self.vs[0]-px))
-        sy=random.randint(0,max(0,self.vs[1]-py))
-        sz=random.randint(0,max(0,self.vs[2]-pz)) if self.training else max(0,(self.vs[2]-pz)//2)
+        if self.training:
+            sx=sy=sz=0
+            for _ in range(24):
+                sx=random.randint(0,max(0,self.vs[0]-px))
+                sy=random.randint(0,max(0,self.vs[1]-py))
+                sz=random.randint(0,max(0,self.vs[2]-pz))
+                mask_crop = d["roi_mask"][sx:sx+px,sy:sy+py,sz:sz+pz]
+                if float(mask_crop.mean()) >= self.min_mask_frac:
+                    break
+        else:
+            sx=max(0,(self.vs[0]-px)//2)
+            sy=max(0,(self.vs[1]-py)//2)
+            sz=max(0,(self.vs[2]-pz)//2)
         def c(a): return a[sx:sx+px,sy:sy+py,sz:sz+pz].copy()
         phi_p, mag_p, r2s_p = c(d["phi_fitted"]),c(d["mag_fitted"]),c(d["r2s_fitted"])
         chi_p, phl_p, msk_p = c(d["chi_gt"]),c(d["phi_local"]),c(d["roi_mask"])
@@ -312,12 +344,31 @@ class EMA:
     def __init__(self,model,decay=0.999):
         self.model=model;self.decay=decay
         self.shadow={n:p.data.clone() for n,p in model.named_parameters()}
+        self.backup={}
     def update(self):
         for n,p in self.model.named_parameters():
             if p.requires_grad: self.shadow[n].mul_(self.decay).add_(p.data,alpha=1-self.decay)
     def apply(self):
+        self.backup={}
         for n,p in self.model.named_parameters():
-            if n in self.shadow: p.data.copy_(self.shadow[n])
+            if n in self.shadow:
+                self.backup[n]=p.data.clone()
+                p.data.copy_(self.shadow[n])
+    def restore(self):
+        for n,p in self.model.named_parameters():
+            if n in self.backup:
+                p.data.copy_(self.backup[n])
+        self.backup={}
+
+
+def state_for_save(model, ema=None):
+    if ema is None:
+        return model.state_dict()
+    current = model.state_dict()
+    state = {}
+    for k, v in current.items():
+        state[k] = ema.shadow[k].detach().cpu().clone() if k in ema.shadow else v.detach().cpu().clone()
+    return state
 
 
 # ===========================================================================
@@ -350,11 +401,19 @@ def main():
     data_dir = Path(args.data_root)/"data"
     tr_ds = SynthDS(
         data_dir, tr_idx, ns, tuple(args.patch_size), args.patches_per_volume,
-        True, args.vertical_flip_prob, args.z_flip_prob
+        True, args.vertical_flip_prob, args.z_flip_prob,
+        steps_per_epoch=args.steps_per_epoch,
+        min_mask_frac=args.min_mask_frac
     )
-    vl_ds = SynthDS(data_dir,vl_idx,ns,tuple(args.patch_size),args.patches_per_volume,False)
-    tr_ld = DataLoader(tr_ds,args.batch_size,True,num_workers=args.num_workers,pin_memory=True,drop_last=True,prefetch_factor=args.prefetch_factor)
-    vl_ld = DataLoader(vl_ds,args.batch_size,False,num_workers=args.num_workers,pin_memory=True,prefetch_factor=args.prefetch_factor)
+    vl_ds = SynthDS(
+        data_dir, vl_idx, ns, tuple(args.patch_size), args.patches_per_volume, False,
+        steps_per_epoch=args.val_steps
+    )
+    loader_kwargs = dict(num_workers=args.num_workers, pin_memory=True)
+    if args.num_workers > 0:
+        loader_kwargs["prefetch_factor"] = args.prefetch_factor
+    tr_ld = DataLoader(tr_ds,args.batch_size,True,drop_last=True,**loader_kwargs)
+    vl_ld = DataLoader(vl_ds,args.batch_size,False,**loader_kwargs)
 
     # Model
     pv = tuple(args.patch_size)
@@ -441,18 +500,17 @@ def main():
         for k,v in vm.items(): writer.add_scalar(f"val/{k}",v,epoch)
 
         if ema:
-            for n,p in model.named_parameters():
-                p.data.copy_(ema.shadow[n])
+            ema.restore()
 
         if vm["psnr"]>best_psnr:
             best_psnr=vm["psnr"]
-            torch.save({"epoch":epoch,"model":model.state_dict(),"optimizer":opt.state_dict(),"ema":ema.shadow if ema else None,"args":vars(args),"norm_stats":ns},os.path.join(args.output_dir,"best.pt"))
+            torch.save({"epoch":epoch,"model":state_for_save(model, ema),"optimizer":opt.state_dict(),"ema":ema.shadow if ema else None,"args":vars(args),"norm_stats":ns},os.path.join(args.output_dir,"best.pt"))
             print(f"  Best ({best_psnr:.1f}dB)")
 
         if (epoch+1)%args.save_every==0:
-            torch.save({"epoch":epoch,"model":model.state_dict(),"optimizer":opt.state_dict(),"ema":ema.shadow if ema else None,"args":vars(args),"norm_stats":ns},os.path.join(args.output_dir,f"epoch{epoch+1:03d}.pt"))
+            torch.save({"epoch":epoch,"model":state_for_save(model, ema),"optimizer":opt.state_dict(),"ema":ema.shadow if ema else None,"args":vars(args),"norm_stats":ns},os.path.join(args.output_dir,f"epoch{epoch+1:03d}.pt"))
 
-    torch.save({"model":model.state_dict(),"args":vars(args),"norm_stats":ns},os.path.join(args.output_dir,"final.pt"))
+    torch.save({"model":state_for_save(model, ema),"args":vars(args),"norm_stats":ns},os.path.join(args.output_dir,"final.pt"))
     print(f"\nDone. Best PSNR: {best_psnr:.1f}dB")
     writer.close()
 
