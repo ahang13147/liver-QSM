@@ -1,0 +1,42 @@
+{
+  "family": "gon",
+  "description": "Return to the GAB-ON operator, retaining known-increment supervision after residual correction. ADAPTIVE additionally weights the zero-injection noise-repeat loss by the measured noise strength. Check weak response and spurious change together.",
+  "experiment_ids": "GON-SIGNAL, GON-ADAPTIVE",
+  "source_files": {
+    "research/tissue_noise_qsm_20261122/on_noise_supervision_20261123/gate_model.py": {
+      "original_sha256": "bece809cc7d9c765c6bcec53e76e3f767b48e26f2e8dced7732831ecb2450355",
+      "published_sha256": "bece809cc7d9c765c6bcec53e76e3f767b48e26f2e8dced7732831ecb2450355"
+    },
+    "research/tissue_noise_qsm_20261122/on_noise_supervision_20261123/gate_train.py": {
+      "original_sha256": "5d9da7548c4c86e50505b69808b2b25d4d2004b974cc9d28b44cbb2c0d0ffaf0",
+      "published_sha256": "5d9da7548c4c86e50505b69808b2b25d4d2004b974cc9d28b44cbb2c0d0ffaf0"
+    },
+    "research/tissue_noise_qsm_20261122/on_noise_supervision_20261123/prior_loss.py": {
+      "original_sha256": "e12a03f53514a1a7af2d20e6cb08b639bc663917419e7a5f8ec79d71201d50fb",
+      "published_sha256": "e12a03f53514a1a7af2d20e6cb08b639bc663917419e7a5f8ec79d71201d50fb"
+    },
+    "research/tissue_noise_qsm_20261122/on_noise_supervision_20261123/protocol.json": {
+      "original_sha256": "d95db9fbb0abc4c15c53a091265f765912175529758793a6aa358be606e03a1e",
+      "published_sha256": "d95db9fbb0abc4c15c53a091265f765912175529758793a6aa358be606e03a1e"
+    }
+  },
+  "aggregate_tables": {
+    "research/tissue_noise_qsm_20261122/on_noise_supervision_20261123/results/comparison/stage_summary.csv": 324,
+    "research/tissue_noise_qsm_20261122/on_noise_supervision_20261123/results/frozen/adaptive/v1/summary.csv": 9,
+    "research/tissue_noise_qsm_20261122/on_noise_supervision_20261123/results/frozen/signal/v1/summary.csv": 9,
+    "research/tissue_noise_qsm_20261122/on_noise_supervision_20261123/results/frozen/adaptive/v2/summary.csv": 292,
+    "research/tissue_noise_qsm_20261122/on_noise_supervision_20261123/results/frozen/signal/v2/summary.csv": 292,
+    "research/tissue_noise_qsm_20261122/on_noise_supervision_20261123/results/report/paired_contrasts.csv": 2784,
+    "research/tissue_noise_qsm_20261122/on_noise_supervision_20261123/results/report/endpoint_means.csv": 1856
+  },
+  "checkpoint_identities": {
+    "GON-SIGNAL": {
+      "file": "final.pt",
+      "sha256": "6097337249b526066bb7fbc292bc7c51ac0bf1169100dee6ce6bd8b06ab646e0"
+    },
+    "GON-ADAPTIVE": {
+      "file": "final.pt",
+      "sha256": "fe02270dae3fcc9fd6fd9b8a6134a670dd9342ca868f1fff4977938479004a62"
+    }
+  }
+}

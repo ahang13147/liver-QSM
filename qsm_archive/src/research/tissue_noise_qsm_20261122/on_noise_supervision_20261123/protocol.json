@@ -1,0 +1,99 @@
+{
+  "experiment": "QSM-GON-20261123",
+  "registered_before_training": true,
+  "registered_at": "2026-11-23T12:23:05.278256+08:00",
+  "arms": {
+    "signal": {
+      "id": "GON-SIGNAL",
+      "physical_gpu": 0,
+      "prior_delta": 0.3,
+      "prior_zero": "0"
+    },
+    "adaptive": {
+      "id": "GON-ADAPTIVE",
+      "physical_gpu": 1,
+      "prior_delta": 0.3,
+      "prior_zero": "0.20 * min(r / 0.018, 1)"
+    }
+  },
+  "references": {
+    "on": {
+      "study": "gate_ablation_20261122",
+      "sha256": "9c6706e4b60f349cfcf30c65d10f234a39043baeb8602381a7d4bb7792aa30c0"
+    },
+    "delta": {
+      "study": "residual_supervision_20261123",
+      "sha256": "bafe5a8edca3ec03a1509f915da2c554270eb32a11deac24e94fc7d5bf6efdf9"
+    }
+  },
+  "architecture": "Original GAB-ON, .008/.045 fine/smooth, c=1/(1+(sigma/.018)^2) for initial and original confidence in DC, correction multiplier .25+.75*p, tissue aux enabled.",
+  "training": {
+    "anchor": "GAB-ON",
+    "seed": 26112291,
+    "steps": 12000,
+    "primary": "Fixed 12000 step EMA. Matched random initialization and schedule, scratch training, same provenance and samples.",
+    "patch": [
+      64,
+      64,
+      64
+    ],
+    "views_per_update": 4,
+    "auxiliary_tissue_loss_weight": 0.12,
+    "optimizer": "AdamW, peak LR 0.00032, betas (0.9,0.95), decay 0.01 on weights, 320-step warmup cosine; EMA max 0.995",
+    "data": "unchanged S02 mixture, source patients, crop/injection/noise stream and case order",
+    "frozen_data_source_sha256": "e83a3d3f08cb84320e2f340f4e5d80a1b60b18c3737be6e359a650aa0bd40781"
+  },
+  "objective": {
+    "base": "Unmodified GAB-ON terminal objective; add losses only at the learned residual output (before DC). Same matched initialization, samples, optimizer, EMA and exposure as historical references.",
+    "views": [
+      "A0",
+      "A_delta",
+      "B0",
+      "B_delta"
+    ],
+    "pairing": "Four views share baseline, magnitude, background, geometry, and signed injection. Noise A and B drawn conditionally independently at the same scale profile; no additional samples or forward passes. Where the input is measured, native noise is shared. No held-out data used to train.",
+    "prior_delta": "Subtract within-view reference mean, compare A_delta-A0 and B_delta-B0 to known signed delta in all training samples. Core L1 +0.15*mask L1, averaged over two views, divided by max(abs(delta).max(),0.016 ppm). Reference disjoint from delta.",
+    "prior_zero": "Compare centered A0 and B0 for same underlying unmodified scene. 0.7*mask L1 +0.3*core L1, divided by 0.03 ppm.",
+    "noise_weight": {
+      "source": "Training augmentation nominal RMS r in ppm; native clinical noise not estimated or adjusted. Inference uses only original inputs.",
+      "levels_ppm": [
+        0,
+        0.002,
+        0.006,
+        0.01,
+        0.018,
+        0.032
+      ],
+      "probabilities": [
+        0.18,
+        0.1,
+        0.17,
+        0.27,
+        0.18,
+        0.1
+      ],
+      "weights": [
+        0,
+        0.022222222222222227,
+        0.06666666666666668,
+        0.11111111111111112,
+        0.2,
+        0.2
+      ],
+      "mean_nominal": 0.09955555555555556
+    }
+  },
+  "frozen_coverage": {
+    "v1": 62,
+    "v2_inputs": 568,
+    "v2_scorable": 544,
+    "diagnostic_patients": 6,
+    "stress_patients": 6,
+    "organ_targets": 12,
+    "synthetic_support_scenes": 10
+  },
+  "primary": "On six held-out patients with +/-0.03ppm fixed reference reliable cores, same-noise final HFEN no higher than RPS-DELTA as primary detail endpoint; final zero-injection MAE no higher than GAB-ON for both correlated and three-pair heteroscedastic repeats. Point estimates and paired CIs from 5000 patient resamples; no NI margin. Also check gain, absolute gain error, signed bias, MAE and NRMSE: an attenuated weak response can distort a detail comparison.",
+  "noise_safety": "Report candidate \u2212 GAB-ON in zero-injection MAE on both frozen noise families. Joint target met descriptively if all three paired point differences <=0, evidence for strict non-increase if all three individual 95% upper bounds <=0. No margin and no assertions of equivalence from nonsignificance.",
+  "secondary": "Original six frozen suites; report all stagewise biases split by sign, gain, HFEN, MAE, NRMSE, source-paired contrasts including adaptive-minus-signal. Supplemental fixed weak development patches: 8 nonzero-draw examples per source type, same object/noise templates swept at nominal added-field RMS=0,.002,.006,.010,.018,.032 ppm. Score weak recovery and null drift by intensity; exploratory descriptions, never pooled into frozen metrics.",
+  "limits": "One matched training seed. Paired source bootstrap intervals measure case variation. Real abdominal data supply a known increment rather than absolute truth."
+}
