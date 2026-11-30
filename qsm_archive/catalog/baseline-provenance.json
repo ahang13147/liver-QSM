@@ -1,0 +1,47 @@
+{
+  "iLSQR": {
+    "name": "QSM_iLSQR.p",
+    "sha256": "bcdde0f2d9d487ed673d5d51c48273ce125813926c8459765c81e9f1fc917fcf"
+  },
+  "STAR_QSM": {
+    "name": "QSM_star.p",
+    "sha256": "f9d49e12a6616325c5cc933988921cadeabe3e804c2e8933c9191079bb5f4c3b"
+  },
+  "MEDI_L1": {
+    "name": "MEDI_L1.m",
+    "sha256": "4725a59868edccbbd6d095a1b496d64b997e33515044788c29e0c664b684707b"
+  },
+  "xQSM_inference": {
+    "name": "inference.py",
+    "sha256": "b05fddc7fe69ca2fb21b2034630b905289ba6be415a2e976697e6da96cc9a77c"
+  },
+  "Diffusion_QSM_inference": {
+    "name": "recon.py",
+    "sha256": "e40e62590713d8201abd630ec0a5a3eb7b572a098240edb2485ec5a0d880acf4"
+  },
+  "author_D2": {
+    "name": "calcD2Matrix.p",
+    "sha256": "cdc5f1daf84ec944283677ae54ee6503b67e31333fb65c4f731aec7a73b9b62e"
+  },
+  "STI_D2": {
+    "name": "calcD2Matrix.p",
+    "sha256": "cdc5f1daf84ec944283677ae54ee6503b67e31333fb65c4f731aec7a73b9b62e"
+  },
+  "challenge.source": {
+    "sha256": "2bc4b345c16d198b65e443df41cfab1f52fc6e0bc75483777284471566fb6d36",
+    "url": "https://www.neuroimaging.at/media/qsm/20170327_qsm2016_recon_challenge.zip"
+  },
+  "diffrepo.source": {
+    "sha256": "81d5ea0e983e731af4d475ca275afc930e0672e54f921fdd3107886a60e28806",
+    "url": "https://api.github.com/repos/AMRI-Lab/Diffusion-QSM/zipball/main"
+  },
+  "weights.source": {
+    "sha256": "971f7fe50051a41624f9060df8720abd2ba3845b613e4f05386ca65a8023ebc2"
+  },
+  "xrepo.source": {
+    "sha256": "3fa6f0d45f4ed462f91fef3a0ed7d0f66232a44b1e9a3f140c79e25987d25a57",
+    "url": "https://api.github.com/repos/sunhongfu/xQSM/zipball/master"
+  },
+  "frozen_v1": "f1f73b4e801cf2f4fed1fcadbdbc69de8651f4f88eeaee9eca912f49cd64f54b",
+  "frozen_v2": "f74ef0fbbeafce72559a8edf3bb14eff67753294c3024980e5c518e74d077d94"
+}

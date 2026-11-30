@@ -1,0 +1,48 @@
+{
+  "family": "benchmarks",
+  "description": "v1 benchmark, v2 comparisons and original-algorithm source digests for TKD, iLSQR, MEDI, STAR-QSM, xQSM and Diffusion-QSM. Institution-supplied cases and the corresponding split or image manifests are kept with the lab. Absolute truth and known-increment scores answer different questions.",
+  "experiment_ids": "FM1, QSM-EV2, BASE-XQSM, BASE-TKD",
+  "source_files": {
+    "research/fieldmag_benchmark_20261112/metrics.py": {
+      "original_sha256": "b38be559037082839ada4e3c70a61e4d3d719497d1c58879f657a4ba5f9a676e",
+      "published_sha256": "b38be559037082839ada4e3c70a61e4d3d719497d1c58879f657a4ba5f9a676e"
+    },
+    "research/fieldmag_benchmark_20261112/physics.py": {
+      "original_sha256": "e236aae86279e1bb079e556395bfe01fbdbb9d613136060f33eb72c62726d72e",
+      "published_sha256": "e236aae86279e1bb079e556395bfe01fbdbb9d613136060f33eb72c62726d72e"
+    },
+    "research/fieldmag_benchmark_20261112/models.py": {
+      "original_sha256": "15aadafb538834076d7b1b93f32fccba8530c4c2371bee48ab576c43af520f68",
+      "published_sha256": "15aadafb538834076d7b1b93f32fccba8530c4c2371bee48ab576c43af520f68"
+    },
+    "research/fieldmag_benchmark_20261112/train.py": {
+      "original_sha256": "64b6eb9faa70d5dca5bb0a66baaedc9b63cd43c72aaf5573954dbe9d9b56142c",
+      "published_sha256": "64b6eb9faa70d5dca5bb0a66baaedc9b63cd43c72aaf5573954dbe9d9b56142c"
+    },
+    "research/eval_v2_20261117/runtime/metrics_v2.py": {
+      "original_sha256": "5ef4d7bfffca9c402906fe29f262cb79168d3789d409139da96c60217ee4817f",
+      "published_sha256": "5ef4d7bfffca9c402906fe29f262cb79168d3789d409139da96c60217ee4817f"
+    },
+    "research/eval_v2_20261117/runtime/evaluate_v2.py": {
+      "original_sha256": "768982706d2b752dd3c6b5216200dcec87fb4df43babc1a52a6bf62133760ddc",
+      "published_sha256": "768982706d2b752dd3c6b5216200dcec87fb4df43babc1a52a6bf62133760ddc"
+    },
+    "research/eval_v2_20261117/runtime/predict_v2.py": {
+      "original_sha256": "dd463d989c3a30d5b5efa486224db866a915f7cba1ceac03be67b452b5e87691",
+      "published_sha256": "dd463d989c3a30d5b5efa486224db866a915f7cba1ceac03be67b452b5e87691"
+    },
+    "research/fieldmag_benchmark_20261112/common.py": {
+      "original_sha256": "778032fcc1bedb23ce2466248f2835dcbaefdbf0bd007ea4c475d84cf571642b",
+      "published_sha256": "778032fcc1bedb23ce2466248f2835dcbaefdbf0bd007ea4c475d84cf571642b"
+    },
+    "research/eval_v2_20261117/runtime/common_v2.py": {
+      "original_sha256": "f402cf3a43643f40ebda4dd87f5578dead49fe5ab855b5d660395bc0dcac051d",
+      "published_sha256": "f402cf3a43643f40ebda4dd87f5578dead49fe5ab855b5d660395bc0dcac051d"
+    }
+  },
+  "aggregate_tables": {
+    "research/advisor_originals_20261122/report/v1_groups.csv": 64,
+    "research/advisor_originals_20261122/report/v2_complete_strata.csv": 1152
+  },
+  "checkpoint_identities": {}
+}
