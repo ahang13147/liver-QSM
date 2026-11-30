@@ -157,3 +157,7 @@ wtrnorm.jld2
 3. 先抽查 20-50 个 `mag_fitted/phi_fitted/chi_gt/roi_mask`，确认方向和 mask 正常。
 4. 用 `train_qsm_v3.py` 训练，观察 validation loss 和几例真实推理输出。
 5. 用 `inference_qsm.py --save_fitted` 检查真实 fitting 通道，若真实 `mag_fitted/r2s_fitted` 与合成统计差异很大，再调整 `SIGNAL_MODE_WEIGHTS`、fat scale 或 TE 分布。
+
+## Research archive
+
+[Representative QSM experiments, frozen comparisons and reconstruction methods](RESEARCH.md)
