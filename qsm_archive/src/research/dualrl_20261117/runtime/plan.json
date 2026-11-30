@@ -1,0 +1,164 @@
+{
+  "family": "QSM-DUALRL-20261117",
+  "phase": "local_preparation_only",
+  "server_directory": "fieldmag_dualrl_20261117",
+  "base": "./qsm-workspace",
+  "original_flow": "./CondFlowQSM_v4",
+  "seeds": [
+    26111251,
+    26111252
+  ],
+  "arms": {
+    "N00": {
+      "route": "n",
+      "method": "parent",
+      "description": "原EC1-N"
+    },
+    "N01": {
+      "route": "n",
+      "method": "grid",
+      "description": "验证集选择固定物理/网络步长"
+    },
+    "N02": {
+      "route": "n",
+      "method": "direct",
+      "description": "冻结N，可微控制器"
+    },
+    "N03": {
+      "route": "n",
+      "method": "ppo",
+      "description": "冻结N，分组优势PPO控制器"
+    },
+    "F00": {
+      "route": "flow",
+      "method": "parent",
+      "mag": false,
+      "description": "原v4权重，统一无回溯ODE基线"
+    },
+    "F01": {
+      "route": "flow",
+      "method": "cfm",
+      "mag": false,
+      "description": "无mag，CFM训练修正分支"
+    },
+    "F02": {
+      "route": "flow",
+      "method": "direct",
+      "mag": false,
+      "description": "无mag，CFM加可微终点奖励"
+    },
+    "F03": {
+      "route": "flow",
+      "method": "ppo",
+      "mag": false,
+      "description": "无mag，CFM加SDE分组PPO奖励"
+    },
+    "F04": {
+      "route": "flow",
+      "method": "cfm",
+      "mag": true,
+      "description": "有mag，CFM训练修正分支"
+    },
+    "F05": {
+      "route": "flow",
+      "method": "direct",
+      "mag": true,
+      "description": "有mag，CFM加可微终点奖励"
+    },
+    "F06": {
+      "route": "flow",
+      "method": "ppo",
+      "mag": true,
+      "description": "有mag，CFM加SDE分组PPO奖励"
+    }
+  },
+  "data": {
+    "patch": 64,
+    "procedural_train": 32,
+    "procedural_validation": 8,
+    "validation_samples": 48,
+    "source_seed": 261117810,
+    "noise_rms_ppm": [
+      0.0,
+      0.003,
+      0.01,
+      0.02
+    ],
+    "background_rms_ppm": [
+      0.0,
+      0.01,
+      0.02
+    ],
+    "amplitudes_ppm": [
+      -0.2,
+      -0.08,
+      -0.03,
+      0.03,
+      0.08,
+      0.2
+    ],
+    "radii_mm": [
+      6.0,
+      12.0,
+      18.0
+    ]
+  },
+  "n": {
+    "updates": 2000,
+    "lr": 0.0003,
+    "action_std": 0.15,
+    "log_multiplier_bound": 0.4,
+    "grid": [
+      0.75,
+      1.0,
+      1.25
+    ],
+    "steps": 3
+  },
+  "flow": {
+    "updates": 1000,
+    "lr": 1e-05,
+    "training_steps": 8,
+    "inference_steps": 20,
+    "window": 64,
+    "stride": 48,
+    "batch_windows": 2,
+    "evaluation_noise_seed": 0,
+    "adaptive_ratio": 3.28,
+    "tkd_threshold": 0.1,
+    "adapter_width": 8,
+    "adapter_bound": 0.2,
+    "sde_eta": 0.12,
+    "paired_noise_correlation": 0.9,
+    "cfm_weight": 1.0
+  },
+  "optimization": {
+    "group_size": 4,
+    "ppo_epochs": 1,
+    "clip": 0.2,
+    "reference_kl_weight": 0.01,
+    "max_joint_kl": 0.05,
+    "rollback_attempts": 6,
+    "grad_clip": 1.0,
+    "save_every": 50
+  },
+  "reward": {
+    "absolute": 1.0,
+    "delta": 1.0,
+    "physics": 0.1,
+    "edge": 0.1,
+    "normalization_floor_ppm": 0.03
+  },
+  "evaluation": {
+    "v1_count": 62,
+    "v1_manifest_sha256": "f1f73b4e801cf2f4fed1fcadbdbc69de8651f4f88eeaee9eca912f49cd64f54b",
+    "v2_input_count": 568,
+    "v2_manifest_sha256": "f74ef0fbbeafce72559a8edf3bb14eff67753294c3024980e5c518e74d077d94",
+    "variants": [
+      "raw",
+      "post"
+    ],
+    "checkpoint_selection": "fixed final update; no v1/v2 model selection",
+    "flow_sampling": "20 rounded legacy time steps ending sigma=0.001, no time travel, one common initial-noise seed; different from historical 4-sample time-travel deployment"
+  }
+}

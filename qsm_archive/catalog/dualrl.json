@@ -1,0 +1,64 @@
+{
+  "family": "dualrl",
+  "description": "N00 and F00 anchor the physical and original conditional-flow routes; direct and PPO controls and with/without magnitude are separate arms. Both routes are recorded independently.",
+  "experiment_ids": "QSM-DUALRL",
+  "source_files": {
+    "research/dualrl_20261117/runtime/qrl_common.py": {
+      "original_sha256": "4dc9125eaad5298398352d398661cb575a18c15bee0ff97cd3dbaeddbf52b1c9",
+      "published_sha256": "4dc9125eaad5298398352d398661cb575a18c15bee0ff97cd3dbaeddbf52b1c9"
+    },
+    "research/dualrl_20261117/runtime/qrl_data.py": {
+      "original_sha256": "485e9d4f274a30951308aaec0aa270f33fa1a790ab2c66eec448ba3583990f3b",
+      "published_sha256": "485e9d4f274a30951308aaec0aa270f33fa1a790ab2c66eec448ba3583990f3b"
+    },
+    "research/dualrl_20261117/runtime/qrl_models.py": {
+      "original_sha256": "95426bb646a74a7580d340a8bfca81f840d990f330c99cde45040a3ecb069204",
+      "published_sha256": "95426bb646a74a7580d340a8bfca81f840d990f330c99cde45040a3ecb069204"
+    },
+    "research/dualrl_20261117/runtime/qrl_flow.py": {
+      "original_sha256": "a27918d6d5d3d40a5dd7094ae1f5adc2618f2a7bc9421c06f53ebb7414fc980b",
+      "published_sha256": "a27918d6d5d3d40a5dd7094ae1f5adc2618f2a7bc9421c06f53ebb7414fc980b"
+    },
+    "research/dualrl_20261117/runtime/qrl_physics.py": {
+      "original_sha256": "8d7d28ef0b6603bc5546f3aba3889afefa961f91ad271ffeadb1aad42d686b11",
+      "published_sha256": "8d7d28ef0b6603bc5546f3aba3889afefa961f91ad271ffeadb1aad42d686b11"
+    },
+    "research/dualrl_20261117/runtime/qrl_reward.py": {
+      "original_sha256": "36b998549fe325bbbdc639159686182bfdc7b78ff39cd61db07e05a92bd511f1",
+      "published_sha256": "36b998549fe325bbbdc639159686182bfdc7b78ff39cd61db07e05a92bd511f1"
+    },
+    "research/dualrl_20261117/runtime/qrl_ppo.py": {
+      "original_sha256": "67584e495f74b75bd5c4981edf265a4266130d8e717261ec1f34bce85f6647e8",
+      "published_sha256": "67584e495f74b75bd5c4981edf265a4266130d8e717261ec1f34bce85f6647e8"
+    },
+    "research/dualrl_20261117/runtime/qrl_train.py": {
+      "original_sha256": "8363476c98d1730202c880dd6378f115fcfd200d87b0cd364f8e03190e968b15",
+      "published_sha256": "8363476c98d1730202c880dd6378f115fcfd200d87b0cd364f8e03190e968b15"
+    },
+    "research/dualrl_20261117/runtime/qrl_infer.py": {
+      "original_sha256": "3f669b8d494634ec494a74f26dfc2084689f2b620c0b78a572b7f768acefdb54",
+      "published_sha256": "3f669b8d494634ec494a74f26dfc2084689f2b620c0b78a572b7f768acefdb54"
+    },
+    "research/dualrl_20261117/runtime/plan.json": {
+      "original_sha256": "37c67de0a17aee7e14badb6131102fd4fd40c07e441f78bbe0ff43133b360f59",
+      "published_sha256": "ff43e8cc8c12e1313e0a12bb08a693848dedfbc5426db25059ab960b662a1a29"
+    }
+  },
+  "aggregate_tables": {
+    "research/dualrl_20261117/review_20261122_0728/metrics_seed_means.csv": 4248
+  },
+  "checkpoint_identities": {
+    "EC1-N_seed_26111251": {
+      "file": "ema_step0002000.pt",
+      "sha256": "d10f42765bf89e9e03f158f574e2e6dbb12bbb8c6e15334f99619273a7b5a21f"
+    },
+    "EC1-N_seed_26111252": {
+      "file": "ema_step0002000.pt",
+      "sha256": "cfdd84306a0522fc7afe78e7cd68bd768ea5ed182ba34f7df60d26004d6cdee0"
+    },
+    "original_condflow_v4": {
+      "file": "best_model_30k.pt",
+      "sha256": "5250adf1c77af7877dd38022c9d2ec259fc212351e09fa7c29f6d5d5b4af3f49"
+    }
+  }
+}
