@@ -1,0 +1,71 @@
+{
+  "experiment": "QSM-RPS-20261123",
+  "registered_before_training": true,
+  "registered_at": "2026-11-23T11:26:56.062926+08:00",
+  "arms": {
+    "delta": {
+      "id": "RPS-DELTA",
+      "physical_gpu": 0,
+      "prior_delta": 0.3,
+      "prior_zero": 0
+    },
+    "repeat": {
+      "id": "RPS-REPEAT",
+      "physical_gpu": 1,
+      "prior_delta": 0.3,
+      "prior_zero": 0.1
+    }
+  },
+  "references": {
+    "on": {
+      "study": "gate_ablation_20261122",
+      "sha256": "9c6706e4b60f349cfcf30c65d10f234a39043baeb8602381a7d4bb7792aa30c0"
+    },
+    "mix": {
+      "study": "initial_ablation_20261123",
+      "sha256": "8ae29c24c5bdb868e8f42d774eb04d0b61b6219320052838f20a46e9ece071e4"
+    }
+  },
+  "architecture": "Identical to PIA-MIX on both arms. Inverse denominators .008/.045, c=1/(1+(sigma/.018)^2); fine weight sqrt(c) at initialization, signed residual multiplied by .25+.75*p, data consistency uses c.",
+  "training": {
+    "anchor": "PIA-MIX",
+    "seed": 26112291,
+    "steps": 12000,
+    "primary": "Fixed 12000 step EMA. Matched random initialization and schedule, scratch training, same provenance and samples.",
+    "patch": [
+      64,
+      64,
+      64
+    ],
+    "views_per_update": 4,
+    "auxiliary_tissue_loss_weight": 0.12,
+    "optimizer": "AdamW, peak LR 0.00032, betas (0.9,0.95), decay 0.01 on weights, 320-step warmup cosine; EMA max 0.995",
+    "data": "unchanged S02 mixture, source patients, crop/injection/noise stream and case order",
+    "frozen_data_source_sha256": "e83a3d3f08cb84320e2f340f4e5d80a1b60b18c3737be6e359a650aa0bd40781"
+  },
+  "objective": {
+    "base": "All original PIA-MIX terms including the final-delta and final-repeat terms retained. Both new losses see the learned prior after residual correction before the physics update; gradients propagate upstream.",
+    "views": [
+      "A0",
+      "A_delta",
+      "B0",
+      "B_delta"
+    ],
+    "pairing": "Four views share baseline, magnitude, background, geometry, and signed injection. Noise A and B drawn conditionally independently at the same scale profile; no additional samples or forward passes. Where the input is measured, native noise is shared. No held-out data used to train.",
+    "prior_delta": "Subtract within-view reference mean, compare A_delta-A0 and B_delta-B0 to known signed delta in all training samples. Core L1 +0.15*mask L1, averaged over two views, divided by max(abs(delta).max(),0.016 ppm). Reference disjoint from delta.",
+    "prior_zero": "Compare centered A0 and B0 for same underlying unmodified scene. 0.7*mask L1 +0.3*core L1, divided by 0.03 ppm."
+  },
+  "frozen_coverage": {
+    "v1": 62,
+    "v2_inputs": 568,
+    "v2_scorable": 544,
+    "diagnostic_patients": 6,
+    "stress_patients": 6,
+    "organ_targets": 12,
+    "synthetic_support_scenes": 10
+  },
+  "primary": "Six held-out abdominal subjects, four signed injection sites per patient at +/-0.03 ppm, same-noise, fixed reference reliable core. Compare initial/prior/final gain (ideal 1), paired absolute gain error, positive and negative bias, HFEN, MAE and NRMSE. Comparator GAB-ON and architectural parent PIA-MIX. Examine stage-specific changes and repeat-minus-delta.",
+  "noise_safety": "Null-label final MAE on six subjects changing only the noise: one spatially correlated pair plus the frozen suite of three heteroscedastic pairs averaged within subject. Report absolute metrics and patient-paired differences; empirical joint objective is gain/error improvement with both false-change means no greater than GAB-ON. Strong uncertainty-based evidence requires lower paired gain error and no positive upper CI for either false-change difference, no NI margin.",
+  "secondary": "Same 10 synthetic support scenes/8 known absolute geometries, all frozen suite strata, independent-noise weak injection. For mechanism decompose gain into prior minus initial and final minus prior versus PIA-MIX and GAB-ON.",
+  "limits": "One matched training seed. Paired source bootstrap intervals measure case variation. Real abdominal data supply a known increment rather than absolute truth."
+}

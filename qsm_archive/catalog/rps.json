@@ -1,0 +1,42 @@
+{
+  "family": "rps",
+  "description": "On the MIX-initialization architecture, supervise injected susceptibility differences after residual correction. REPEAT adds a zero-injection, changed-noise constraint.",
+  "experiment_ids": "RPS-DELTA, RPS-REPEAT",
+  "source_files": {
+    "research/tissue_noise_qsm_20261122/residual_supervision_20261123/gate_model.py": {
+      "original_sha256": "43272a3c45606307e6938359752f5bee370be2556c4f1db556cc23d6643377fb",
+      "published_sha256": "43272a3c45606307e6938359752f5bee370be2556c4f1db556cc23d6643377fb"
+    },
+    "research/tissue_noise_qsm_20261122/residual_supervision_20261123/gate_train.py": {
+      "original_sha256": "14bf43f971f13dbd1471093eaf9cfc119b25820c5ff78ccdcc8da7302e5089c7",
+      "published_sha256": "14bf43f971f13dbd1471093eaf9cfc119b25820c5ff78ccdcc8da7302e5089c7"
+    },
+    "research/tissue_noise_qsm_20261122/residual_supervision_20261123/prior_loss.py": {
+      "original_sha256": "bdf3094318ab6e6a8522ca80763c689737970f3a27629384b81926f158fcdf1b",
+      "published_sha256": "bdf3094318ab6e6a8522ca80763c689737970f3a27629384b81926f158fcdf1b"
+    },
+    "research/tissue_noise_qsm_20261122/residual_supervision_20261123/protocol.json": {
+      "original_sha256": "3557f1364a05656fc181c15f06a687a7800c6c063ca8bf87a1ac4e81d123d700",
+      "published_sha256": "3557f1364a05656fc181c15f06a687a7800c6c063ca8bf87a1ac4e81d123d700"
+    }
+  },
+  "aggregate_tables": {
+    "research/tissue_noise_qsm_20261122/residual_supervision_20261123/results/comparison/stage_summary.csv": 324,
+    "research/tissue_noise_qsm_20261122/residual_supervision_20261123/results/frozen/delta/v1/summary.csv": 9,
+    "research/tissue_noise_qsm_20261122/residual_supervision_20261123/results/frozen/repeat/v1/summary.csv": 9,
+    "research/tissue_noise_qsm_20261122/residual_supervision_20261123/results/frozen/delta/v2/summary.csv": 292,
+    "research/tissue_noise_qsm_20261122/residual_supervision_20261123/results/frozen/repeat/v2/summary.csv": 292,
+    "research/tissue_noise_qsm_20261122/residual_supervision_20261123/results/report/paired_contrasts.csv": 2784,
+    "research/tissue_noise_qsm_20261122/residual_supervision_20261123/results/report/endpoint_means.csv": 1856
+  },
+  "checkpoint_identities": {
+    "RPS-DELTA": {
+      "file": "final.pt",
+      "sha256": "bafe5a8edca3ec03a1509f915da2c554270eb32a11deac24e94fc7d5bf6efdf9"
+    },
+    "RPS-REPEAT": {
+      "file": "final.pt",
+      "sha256": "2c3d1916477e4c70d21f76613ccff3ca353e436845331173d56ab0fdefbcc997"
+    }
+  }
+}
