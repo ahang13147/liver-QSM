@@ -1,0 +1,63 @@
+{
+  "family": "tissue-reliability",
+  "description": "Local reliability, frozen-N00 correction and independently initialized tissue/noise inversion. Signal-floor control supplies the registered base for tissue probability ablations.",
+  "experiment_ids": "LR, Frozen N00 reliability, Tissue scratch S01/S02, oracle",
+  "source_files": {
+    "research/local_reliability_qsm/model_lr.py": {
+      "original_sha256": "0f1132fd22a7856e335f031bfafae52a3b8fba39cefc93d6a688486d0274a4a4",
+      "published_sha256": "0f1132fd22a7856e335f031bfafae52a3b8fba39cefc93d6a688486d0274a4a4"
+    },
+    "research/local_reliability_qsm/train_lr.py": {
+      "original_sha256": "37422baf87219e6f333642900fedda441442e4b2ba3cb98eff7f0c435afc6454",
+      "published_sha256": "37422baf87219e6f333642900fedda441442e4b2ba3cb98eff7f0c435afc6454"
+    },
+    "research/local_reliability_qsm/data_lr.py": {
+      "original_sha256": "bd5493ad32f5e3424273fddb00008d84f00c3e82ec50b47880dca094210a72f2",
+      "published_sha256": "bd5493ad32f5e3424273fddb00008d84f00c3e82ec50b47880dca094210a72f2"
+    },
+    "research/frozen_n00_reliability_20261122/frozen_model.py": {
+      "original_sha256": "6d87a7f07f6864a787282440c4728cdaca50e4343258f62e397a18897d6c3dd6",
+      "published_sha256": "6d87a7f07f6864a787282440c4728cdaca50e4343258f62e397a18897d6c3dd6"
+    },
+    "research/frozen_n00_reliability_20261122/maps_frozen.py": {
+      "original_sha256": "1677fb29849dda33a8b226ce09c017063832f9eacb3f9c56c370cbe1a4c2ccb5",
+      "published_sha256": "1677fb29849dda33a8b226ce09c017063832f9eacb3f9c56c370cbe1a4c2ccb5"
+    },
+    "research/frozen_n00_reliability_20261122/train_frozen.py": {
+      "original_sha256": "77f11a641a85739b32d89b30589a21c77119014c6debbcc964dbb8e13abfcbba",
+      "published_sha256": "77f11a641a85739b32d89b30589a21c77119014c6debbcc964dbb8e13abfcbba"
+    },
+    "research/tissue_noise_qsm_20261122/scratch_model.py": {
+      "original_sha256": "68eadf0108f4f5007bef27f658efae2384ea11a43a6b26a284cbb9c962d1997b",
+      "published_sha256": "68eadf0108f4f5007bef27f658efae2384ea11a43a6b26a284cbb9c962d1997b"
+    },
+    "research/tissue_noise_qsm_20261122/scratch_data.py": {
+      "original_sha256": "8828cb309f095df57fbb24db1c0b36aeca7c4db073c2cc100210492adf162109",
+      "published_sha256": "8828cb309f095df57fbb24db1c0b36aeca7c4db073c2cc100210492adf162109"
+    },
+    "research/tissue_noise_qsm_20261122/train_scratch.py": {
+      "original_sha256": "3ba369296a6961ad216e86ffb2300cec462aed4464ec0bae83e2bacc4c0934d5",
+      "published_sha256": "3ba369296a6961ad216e86ffb2300cec462aed4464ec0bae83e2bacc4c0934d5"
+    },
+    "research/tissue_noise_qsm_20261122/signal_floor_control/scratch_model.py": {
+      "original_sha256": "68eadf0108f4f5007bef27f658efae2384ea11a43a6b26a284cbb9c962d1997b",
+      "published_sha256": "68eadf0108f4f5007bef27f658efae2384ea11a43a6b26a284cbb9c962d1997b"
+    },
+    "research/tissue_noise_qsm_20261122/signal_floor_control/scratch_data.py": {
+      "original_sha256": "e83a3d3f08cb84320e2f340f4e5d80a1b60b18c3737be6e359a650aa0bd40781",
+      "published_sha256": "e83a3d3f08cb84320e2f340f4e5d80a1b60b18c3737be6e359a650aa0bd40781"
+    },
+    "research/tissue_noise_qsm_20261122/signal_floor_control/train_scratch.py": {
+      "original_sha256": "3ba369296a6961ad216e86ffb2300cec462aed4464ec0bae83e2bacc4c0934d5",
+      "published_sha256": "3ba369296a6961ad216e86ffb2300cec462aed4464ec0bae83e2bacc4c0934d5"
+    },
+    "research/tissue_noise_qsm_20261122/oracle_20261122/oracle_model.py": {
+      "original_sha256": "0f1cd989f715dfe8f690129f8ef34b15d838930bd721007b00af055fba072f5b",
+      "published_sha256": "0f1cd989f715dfe8f690129f8ef34b15d838930bd721007b00af055fba072f5b"
+    }
+  },
+  "aggregate_tables": {
+    "research/tissue_noise_qsm_20261122/results/two_gpu_summary.csv": 12
+  },
+  "checkpoint_identities": {}
+}
