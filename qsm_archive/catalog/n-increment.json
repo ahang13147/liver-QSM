@@ -1,0 +1,69 @@
+{
+  "family": "n-increment",
+  "description": "N-family frequency and weak-response diagnostics, fixed-reference response calibration and auxiliary-gradient experiments. The historical registry gives the exact meanings of reused single-letter aliases.",
+  "experiment_ids": "QSM-NF, QSM-AR, QSM-GC",
+  "source_files": {
+    "research/nf_20261114/runtime_20261114/model_nf.py": {
+      "original_sha256": "8d6d874329a608d73070033af0904413846237b75885fae0e106afb285b15079",
+      "published_sha256": "8d6d874329a608d73070033af0904413846237b75885fae0e106afb285b15079"
+    },
+    "research/nf_20261114/runtime_20261114/loss_nf.py": {
+      "original_sha256": "7bbd07fd028f717f5e55eeea43f087ffdd269602bd2a4e94cd803154abba95fa",
+      "published_sha256": "7bbd07fd028f717f5e55eeea43f087ffdd269602bd2a4e94cd803154abba95fa"
+    },
+    "research/nf_20261114/runtime_20261114/spectral_nf.py": {
+      "original_sha256": "4625f1b163c845e4ba51e696189cb315542f43a448e872cd5c257635c3f2342e",
+      "published_sha256": "4625f1b163c845e4ba51e696189cb315542f43a448e872cd5c257635c3f2342e"
+    },
+    "research/nf_20261114/runtime_20261114/data_nf.py": {
+      "original_sha256": "54e14c607d7fc8ffef44bb6bdee27ac52c86e1c0b26538644b4e9858bc13f88b",
+      "published_sha256": "54e14c607d7fc8ffef44bb6bdee27ac52c86e1c0b26538644b4e9858bc13f88b"
+    },
+    "research/nf_20261114/runtime_20261114/train_nf.py": {
+      "original_sha256": "03fbb5bc07884e8222468f9dc185f6c9933b6281183786a46f9d8b572a63f3e8",
+      "published_sha256": "03fbb5bc07884e8222468f9dc185f6c9933b6281183786a46f9d8b572a63f3e8"
+    },
+    "research/ar_20261116/runtime/model_ar.py": {
+      "original_sha256": "8f51d34abf6fb385c4d443c4f08d2af2e473ee8a7c63df77948755634c1d3dc1",
+      "published_sha256": "8f51d34abf6fb385c4d443c4f08d2af2e473ee8a7c63df77948755634c1d3dc1"
+    },
+    "research/ar_20261116/runtime/loss_ar.py": {
+      "original_sha256": "749a85e588832038640edf07490c7d8613853e164f4de36f278cf657ded8999e",
+      "published_sha256": "749a85e588832038640edf07490c7d8613853e164f4de36f278cf657ded8999e"
+    },
+    "research/ar_20261116/runtime/train_ar.py": {
+      "original_sha256": "4a0a717aa904d5d66e4a7b22b01dbfbe1b48009d9a1d7a28d8d6530b92b8cbe2",
+      "published_sha256": "4a0a717aa904d5d66e4a7b22b01dbfbe1b48009d9a1d7a28d8d6530b92b8cbe2"
+    },
+    "research/gc_20261116/runtime/model_gc.py": {
+      "original_sha256": "4ad4eb3265119cb15e33610187828c1f78403d29b8c65d9a814f2419976831ad",
+      "published_sha256": "4ad4eb3265119cb15e33610187828c1f78403d29b8c65d9a814f2419976831ad"
+    },
+    "research/gc_20261116/runtime/loss_gc.py": {
+      "original_sha256": "ef092dbc1fd3df22e98acc2da2be046e0057db22c34a46bf53f6e34d2e7b53dc",
+      "published_sha256": "ef092dbc1fd3df22e98acc2da2be046e0057db22c34a46bf53f6e34d2e7b53dc"
+    },
+    "research/gc_20261116/runtime/train_gc.py": {
+      "original_sha256": "08b8abe00c5853314242445602da8922b150b40a7552eaa1aba1a18c77e68a96",
+      "published_sha256": "08b8abe00c5853314242445602da8922b150b40a7552eaa1aba1a18c77e68a96"
+    },
+    "research/nf_20261114/runtime_20261114/common_nf.py": {
+      "original_sha256": "35b6da4c95e5b12f5ea658803932d886996089698d027f9a5138e24b598c310e",
+      "published_sha256": "35b6da4c95e5b12f5ea658803932d886996089698d027f9a5138e24b598c310e"
+    },
+    "research/ar_20261116/runtime/common_ar.py": {
+      "original_sha256": "faf5146d0f527038094ff7d11af547f7565b5e10a2b7c2d2ef5f47f7c7f16abb",
+      "published_sha256": "faf5146d0f527038094ff7d11af547f7565b5e10a2b7c2d2ef5f47f7c7f16abb"
+    },
+    "research/gc_20261116/runtime/common_gc.py": {
+      "original_sha256": "ebb095ef203043f65b4a9d724b7fda5c2aa91d3cd7205fd482da063c16375895",
+      "published_sha256": "ebb095ef203043f65b4a9d724b7fda5c2aa91d3cd7205fd482da063c16375895"
+    }
+  },
+  "aggregate_tables": {
+    "research/nf_20261114/review_20261116_0545/metrics_seed_means.csv": 900,
+    "research/ar_20261116/review_20261116_1846/metrics_seed_means.csv": 420,
+    "research/gc_20261116/review_20261117_0709/metrics_seed_means.csv": 560
+  },
+  "checkpoint_identities": {}
+}
