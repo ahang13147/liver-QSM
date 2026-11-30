@@ -1,0 +1,79 @@
+{
+  "experiment": "QSM-PIA-20261123",
+  "registered_before_training": true,
+  "arms": {
+    "reg": {
+      "id": "QSM-PIA-20261123-REG",
+      "gpu": 0,
+      "lambdas": [
+        0.004,
+        0.0225
+      ],
+      "fine_weight": "c"
+    },
+    "mix": {
+      "id": "QSM-PIA-20261123-MIX",
+      "gpu": 1,
+      "lambdas": [
+        0.008,
+        0.045
+      ],
+      "fine_weight": "sqrt(c)"
+    }
+  },
+  "training": {
+    "anchor": "S02",
+    "seed": 26112291,
+    "steps": 12000,
+    "primary": "final EMA at step 12000 (no endpoint-based selection)",
+    "patch": [
+      64,
+      64,
+      64
+    ],
+    "views_per_update": 4,
+    "auxiliary_tissue_loss_weight": 0.12,
+    "optimizer": "AdamW, peak LR 0.00032, betas (0.9,0.95), decay 0.01 on weights, 320-step warmup cosine; EMA max 0.995",
+    "data": "unchanged S02 mixture, source patients, crop/injection/noise stream and case order",
+    "frozen_data_source_sha256": "e83a3d3f08cb84320e2f340f4e5d80a1b60b18c3737be6e359a650aa0bd40781"
+  },
+  "stages": {
+    "initial": "Variant-specific mixture of two native dipole inverses before the learned residual.",
+    "prior": "After signed learned residual, before data consistency",
+    "final": "After physical data-consistency update"
+  },
+  "primary_stage": {
+    "scenes": "10 independent support challenge volumes, original A and \u00b10.03 ppm with A or independent noise B",
+    "patients": "6 frozen abdominal real-delta cases, known \u00b10.03 ppm and reliable insertion core with fixed reference",
+    "absolute": "8 clean real-geometry simulations with known absolute labels",
+    "readouts": "honor frozen suite-specific 3-D bias/gain/HFEN/MAE/NRMSE; retain positive and negative signed bias separately. Interpret gain deficit already present at initial (=1\u2212initial gain), change prior\u2212initial, final\u2212prior, final vs 1. Paired intervals by scene/patient, not voxel."
+  },
+  "supplement": "Record actual initial, learned prior and data-consistent final. Score fixed final-step EMA only.",
+  "full_test": {
+    "v1": 62,
+    "v2_inputs": 568,
+    "v2_scorable": 544,
+    "diagnostic_patients": 6,
+    "stress_patients": 6,
+    "organ_targets": 12,
+    "synthetic_support_scenes": 10
+  },
+  "caveats": "One shared training seed and an archived retained-multiplication baseline. Bootstrap over patients or scenes describes case sampling; it does not measure training-seed variability.",
+  "baseline": {
+    "arm": "on",
+    "study": "QSM-GAB-20261122",
+    "sha256": "9c6706e4b60f349cfcf30c65d10f234a39043baeb8602381a7d4bb7792aa30c0",
+    "lambdas": [
+      0.008,
+      0.045
+    ],
+    "fine_weight": "c"
+  },
+  "fixed": "c=1/(1+(sigma/0.018)^2); the signed residual tissue multiplier 0.25+0.75*p, tissue loss and original data-consistency confidence are retained. REG changes a single common scale on the two inverse filters, also affecting their signed feature channels.",
+  "decision": {
+    "paired_against": "on",
+    "signal": "Gain toward 1 on same-noise +/-0.03 ppm in the core, six fixed abdominal sources; assess at initial and final. Separate positive and negative bias, plus sign-aligned bias.",
+    "false_change": "Zero-injection A/B repeat MAE across six patients. Check correlated noise and the frozen heteroscedastic independent pairs separately. Paired differences are new minus ON. No noninferiority margin. Mean and source-clustered 95% intervals; a smaller mean alone is not evidence of equivalence.",
+    "secondary": "Same-noise known injections on 10 synthetic scenes, 8 absolute real-geometry simulations, cross-noise +/- injections, all frozen panels."
+  }
+}

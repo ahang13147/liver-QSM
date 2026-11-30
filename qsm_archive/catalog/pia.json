@@ -1,0 +1,37 @@
+{
+  "family": "pia",
+  "description": "The ON gate is retained; one arm adjusts initialization regularization and the other changes noise mixing. Stage readouts isolate initialization, learned residual and final physical consistency.",
+  "experiment_ids": "PIA-REG, PIA-MIX",
+  "source_files": {
+    "research/tissue_noise_qsm_20261122/initial_ablation_20261123/gate_model.py": {
+      "original_sha256": "2d3f37e645f763bdc8aa9f3216b5ae21bea38c91607a54606e6bcf1ec6cebe82",
+      "published_sha256": "2d3f37e645f763bdc8aa9f3216b5ae21bea38c91607a54606e6bcf1ec6cebe82"
+    },
+    "research/tissue_noise_qsm_20261122/initial_ablation_20261123/gate_train.py": {
+      "original_sha256": "440605c417bf22b1841185a9c9bdcab071266b3ac606d4388194bca14ffb1608",
+      "published_sha256": "440605c417bf22b1841185a9c9bdcab071266b3ac606d4388194bca14ffb1608"
+    },
+    "research/tissue_noise_qsm_20261122/initial_ablation_20261123/protocol.json": {
+      "original_sha256": "f3f8c65b2788e2ddc853198e6f8e786b400b8beef922ca5a87f4e0753bafdf02",
+      "published_sha256": "f3f8c65b2788e2ddc853198e6f8e786b400b8beef922ca5a87f4e0753bafdf02"
+    }
+  },
+  "aggregate_tables": {
+    "research/tissue_noise_qsm_20261122/initial_ablation_20261123/results/comparison/stage_summary.csv": 243,
+    "research/tissue_noise_qsm_20261122/initial_ablation_20261123/results/frozen/mix/v1/summary.csv": 9,
+    "research/tissue_noise_qsm_20261122/initial_ablation_20261123/results/frozen/reg/v1/summary.csv": 9,
+    "research/tissue_noise_qsm_20261122/initial_ablation_20261123/results/frozen/mix/v2/summary.csv": 292,
+    "research/tissue_noise_qsm_20261122/initial_ablation_20261123/results/frozen/reg/v2/summary.csv": 292,
+    "research/tissue_noise_qsm_20261122/initial_ablation_20261123/results/report/paired_contrasts.csv": 1392
+  },
+  "checkpoint_identities": {
+    "PIA-REG": {
+      "file": "final.pt",
+      "sha256": "715418703fd66c04c421591faf9bc8de9686125755b1dfad1b153427597279ec"
+    },
+    "PIA-MIX": {
+      "file": "final.pt",
+      "sha256": "8ae29c24c5bdb868e8f42d774eb04d0b61b6219320052838f20a46e9ece071e4"
+    }
+  }
+}
