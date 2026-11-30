@@ -1,0 +1,155 @@
+{
+  "family": "condflow",
+  "description": "Historical package generations CondFlowQSM, v2, v3, v4 and v5. The v4 real-data handoff specifies config/model_cond_v3.json with best_model_30k.pt and sliding-window stride 48. The historical model package version and the endpoint-flow experiment IDs are separate. The shared upstream backbone, scheduler and utilities are identified by content hash; supply the matching licensed code separately.",
+  "experiment_ids": "LEGACY-COND, LEGACY-V4-STR48",
+  "source_files": {
+    "CondFlowQSM/dataset_cond.py": {
+      "original_sha256": "f80e0d4166965fca382d2563f1217f3e01040d168b454edee22535ef37c3e7b8",
+      "published_sha256": "f80e0d4166965fca382d2563f1217f3e01040d168b454edee22535ef37c3e7b8"
+    },
+    "CondFlowQSM/train_cond.py": {
+      "original_sha256": "b4cd40d49b70a374c5f7c3966a81dc209229eebe090e50328e1c7b8a7b8bd950",
+      "published_sha256": "e09d3543734b450da4ca1598fa75af30d7878f9c5c9ed7e30ef63619925d3f38"
+    },
+    "CondFlowQSM/inference_cond.py": {
+      "original_sha256": "fc8945a8c0313b07acf440cb479fc738c6140ee13b36af67aeb7b091eb54c255",
+      "published_sha256": "fc8945a8c0313b07acf440cb479fc738c6140ee13b36af67aeb7b091eb54c255"
+    },
+    "CondFlowQSM/config/flow_scheduler.json": {
+      "original_sha256": "ad545773ac90cc158f0b8c628c2762a78ff3036e7c59aadb06487744eeb60935",
+      "published_sha256": "ad545773ac90cc158f0b8c628c2762a78ff3036e7c59aadb06487744eeb60935"
+    },
+    "CondFlowQSM/config/model_cond.json": {
+      "original_sha256": "8d3bc9146a51c4eac2cab5154a18d16b7720cfccde55906ef62377d0118d4731",
+      "published_sha256": "8d3bc9146a51c4eac2cab5154a18d16b7720cfccde55906ef62377d0118d4731"
+    },
+    "CondFlowQSM_v2/dataset_cond.py": {
+      "original_sha256": "1a2d775964571bd72240b1ea1951f16decda379f35d2f0db9ced6da7f4cdb8fe",
+      "published_sha256": "1a2d775964571bd72240b1ea1951f16decda379f35d2f0db9ced6da7f4cdb8fe"
+    },
+    "CondFlowQSM_v2/train_cond.py": {
+      "original_sha256": "eafe5b3243873366922c2acdcaef95b6edf917d0710d78712630e7c51b34405b",
+      "published_sha256": "9b83ec8fd5ba913e2726cca5427356072cdeaa083a7465fa2b8e290dbbd716c4"
+    },
+    "CondFlowQSM_v2/inference_cond.py": {
+      "original_sha256": "ca0aab2da0a4d4bf0aa1c8e5662a9ec4c8cb5eb3512a2f29c473499c32ab4643",
+      "published_sha256": "d63bd0a34acc8bdfd8d45373e63ad6b8c8e6c1ca1891e97ba488e4541e27099f"
+    },
+    "CondFlowQSM_v2/config/flow_scheduler.json": {
+      "original_sha256": "ad545773ac90cc158f0b8c628c2762a78ff3036e7c59aadb06487744eeb60935",
+      "published_sha256": "ad545773ac90cc158f0b8c628c2762a78ff3036e7c59aadb06487744eeb60935"
+    },
+    "CondFlowQSM_v2/config/model_cond.json": {
+      "original_sha256": "8d3bc9146a51c4eac2cab5154a18d16b7720cfccde55906ef62377d0118d4731",
+      "published_sha256": "8d3bc9146a51c4eac2cab5154a18d16b7720cfccde55906ef62377d0118d4731"
+    },
+    "CondFlowQSM_v2/config/model_cond_v2.json": {
+      "original_sha256": "24d507287abcb7fe4f49f7c84fb7b612fab481bdb8377783d2fb087e086ba5d1",
+      "published_sha256": "24d507287abcb7fe4f49f7c84fb7b612fab481bdb8377783d2fb087e086ba5d1"
+    },
+    "CondFlowQSM_v3/dataset_cond.py": {
+      "original_sha256": "1a2d775964571bd72240b1ea1951f16decda379f35d2f0db9ced6da7f4cdb8fe",
+      "published_sha256": "1a2d775964571bd72240b1ea1951f16decda379f35d2f0db9ced6da7f4cdb8fe"
+    },
+    "CondFlowQSM_v3/train_cond.py": {
+      "original_sha256": "bcf4652bb83369c7c8e3ae1e1757092e378405d308b7a374204f891f30c815f8",
+      "published_sha256": "986063c2d7619dd3a00ffd9f21991940051282e2600e4ac2a72733caca2e02c9"
+    },
+    "CondFlowQSM_v3/inference_cond.py": {
+      "original_sha256": "0d32128e330a8b1bea1ae128d94034214e76790d8ad8305ab595c51a6fee1e3e",
+      "published_sha256": "81c9f2b190360cb68fb2649a68f8c6a2166bc3151c834bf924d6896e4559f461"
+    },
+    "CondFlowQSM_v3/config/flow_scheduler.json": {
+      "original_sha256": "ad545773ac90cc158f0b8c628c2762a78ff3036e7c59aadb06487744eeb60935",
+      "published_sha256": "ad545773ac90cc158f0b8c628c2762a78ff3036e7c59aadb06487744eeb60935"
+    },
+    "CondFlowQSM_v3/config/model_cond.json": {
+      "original_sha256": "8d3bc9146a51c4eac2cab5154a18d16b7720cfccde55906ef62377d0118d4731",
+      "published_sha256": "8d3bc9146a51c4eac2cab5154a18d16b7720cfccde55906ef62377d0118d4731"
+    },
+    "CondFlowQSM_v3/config/model_cond_v2.json": {
+      "original_sha256": "24d507287abcb7fe4f49f7c84fb7b612fab481bdb8377783d2fb087e086ba5d1",
+      "published_sha256": "24d507287abcb7fe4f49f7c84fb7b612fab481bdb8377783d2fb087e086ba5d1"
+    },
+    "CondFlowQSM_v3/config/model_cond_v3.json": {
+      "original_sha256": "25a4bdcaced860f2905c6007c128b7c3e6a0ce93d5dba9e88a4a914216ecd642",
+      "published_sha256": "25a4bdcaced860f2905c6007c128b7c3e6a0ce93d5dba9e88a4a914216ecd642"
+    },
+    "CondFlowQSM_v4/dataset_cond.py": {
+      "original_sha256": "cd7f7aa4a5712b1a688b68069142218f239264c697b0b34e770032404bea1861",
+      "published_sha256": "cd7f7aa4a5712b1a688b68069142218f239264c697b0b34e770032404bea1861"
+    },
+    "CondFlowQSM_v4/train_cond.py": {
+      "original_sha256": "06c219102e46151f159f0775e772aac08abd852b9dddbcaad64e14953ed09d1e",
+      "published_sha256": "9a79be1d8041639e81c68b4a269fded614d759c4174780ed4237700544a95068"
+    },
+    "CondFlowQSM_v4/inference_cond.py": {
+      "original_sha256": "86b4af0bab4ac3588628dceeaa3b6843819128ee37c8c3853a7f5b6b32e5b53b",
+      "published_sha256": "ba0560039b6ed072049d28758e256d31ccbb2ddf790071952aa56097d478533a"
+    },
+    "CondFlowQSM_v4/config/flow_scheduler.json": {
+      "original_sha256": "ad545773ac90cc158f0b8c628c2762a78ff3036e7c59aadb06487744eeb60935",
+      "published_sha256": "ad545773ac90cc158f0b8c628c2762a78ff3036e7c59aadb06487744eeb60935"
+    },
+    "CondFlowQSM_v4/config/model_cond.json": {
+      "original_sha256": "8d3bc9146a51c4eac2cab5154a18d16b7720cfccde55906ef62377d0118d4731",
+      "published_sha256": "8d3bc9146a51c4eac2cab5154a18d16b7720cfccde55906ef62377d0118d4731"
+    },
+    "CondFlowQSM_v4/config/model_cond_v2.json": {
+      "original_sha256": "24d507287abcb7fe4f49f7c84fb7b612fab481bdb8377783d2fb087e086ba5d1",
+      "published_sha256": "24d507287abcb7fe4f49f7c84fb7b612fab481bdb8377783d2fb087e086ba5d1"
+    },
+    "CondFlowQSM_v4/config/model_cond_v3.json": {
+      "original_sha256": "25a4bdcaced860f2905c6007c128b7c3e6a0ce93d5dba9e88a4a914216ecd642",
+      "published_sha256": "25a4bdcaced860f2905c6007c128b7c3e6a0ce93d5dba9e88a4a914216ecd642"
+    },
+    "CondFlowQSM_v5/dataset_cond.py": {
+      "original_sha256": "cd7f7aa4a5712b1a688b68069142218f239264c697b0b34e770032404bea1861",
+      "published_sha256": "cd7f7aa4a5712b1a688b68069142218f239264c697b0b34e770032404bea1861"
+    },
+    "CondFlowQSM_v5/train_cond.py": {
+      "original_sha256": "9627757c8264ac1f4e41ae1a90b1bf7a77e81a5f16bc6b0114e2f5145caaac0c",
+      "published_sha256": "23d6e22b382ff7fd5abda6f9f48c0f11c8e8e9e3ad7d48412d1408dbca6547e8"
+    },
+    "CondFlowQSM_v5/inference_cond.py": {
+      "original_sha256": "27d7021d226cb6eaa7adec268144301c300eeda9e8de79162fd4cdca5cd8d1fa",
+      "published_sha256": "eb10e323c53045384a88ef8b0aff0ae38072ea7b5ec5d81c12a7e9c9db9dfe5e"
+    },
+    "CondFlowQSM_v5/config/flow_scheduler.json": {
+      "original_sha256": "ad545773ac90cc158f0b8c628c2762a78ff3036e7c59aadb06487744eeb60935",
+      "published_sha256": "ad545773ac90cc158f0b8c628c2762a78ff3036e7c59aadb06487744eeb60935"
+    },
+    "CondFlowQSM_v5/config/model_cond.json": {
+      "original_sha256": "8d3bc9146a51c4eac2cab5154a18d16b7720cfccde55906ef62377d0118d4731",
+      "published_sha256": "8d3bc9146a51c4eac2cab5154a18d16b7720cfccde55906ef62377d0118d4731"
+    },
+    "CondFlowQSM_v5/config/model_cond_v2.json": {
+      "original_sha256": "24d507287abcb7fe4f49f7c84fb7b612fab481bdb8377783d2fb087e086ba5d1",
+      "published_sha256": "24d507287abcb7fe4f49f7c84fb7b612fab481bdb8377783d2fb087e086ba5d1"
+    },
+    "CondFlowQSM_v5/config/model_cond_v3.json": {
+      "original_sha256": "25a4bdcaced860f2905c6007c128b7c3e6a0ce93d5dba9e88a4a914216ecd642",
+      "published_sha256": "25a4bdcaced860f2905c6007c128b7c3e6a0ce93d5dba9e88a4a914216ecd642"
+    },
+    "CondFlowQSM_v5/modules/drift.py": {
+      "original_sha256": "924ac6542a7fb407dc06197a278d4f8831ad4b106763d29b5b89528b65b411a4",
+      "published_sha256": "924ac6542a7fb407dc06197a278d4f8831ad4b106763d29b5b89528b65b411a4"
+    },
+    "CondFlowQSM_v5/train_drift.py": {
+      "original_sha256": "271cb98d727d1ad9a42992313f4af06ccc48fb3336e601a96b1c84c8659999a9",
+      "published_sha256": "ac9e41f3fb96f8f02ec42e41fe30c9cede4cdc04cf9fae902cd549caf20ca41b"
+    },
+    "CondFlowQSM_v5/inference_drift.py": {
+      "original_sha256": "3b11f53984a74b85792854d9a79499f64bc2d14369fa5619989cdfd131346bc5",
+      "published_sha256": "3b11f53984a74b85792854d9a79499f64bc2d14369fa5619989cdfd131346bc5"
+    },
+    "research/condflow_redesign_20261104/global_model.py": {
+      "original_sha256": "dc0796cbf8b40b3d1880eba2588999814dd1da19bcf35026b419a0debc370165",
+      "published_sha256": "dc0796cbf8b40b3d1880eba2588999814dd1da19bcf35026b419a0debc370165"
+    }
+  },
+  "aggregate_tables": {
+    "research/v4_original_stride48_20261112/fixed62_comparison.csv": 80
+  },
+  "checkpoint_identities": {}
+}
