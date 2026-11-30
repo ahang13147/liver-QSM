@@ -1,0 +1,34 @@
+{
+  "family": "gab",
+  "description": "Same auxiliary tissue supervision; the signed residual is multiplied by the learned tissue-probability factor in ON and uses a factor of one in OFF. The stored protocol and three-stage outputs specify the exact comparison.",
+  "experiment_ids": "GAB-ON, GAB-OFF",
+  "source_files": {
+    "research/tissue_noise_qsm_20261122/gate_ablation_20261122/gate_model.py": {
+      "original_sha256": "f31b603c9d000dd288386444927e145dc5fbf9f378b0dae1932fe1a4929bdc98",
+      "published_sha256": "f31b603c9d000dd288386444927e145dc5fbf9f378b0dae1932fe1a4929bdc98"
+    },
+    "research/tissue_noise_qsm_20261122/gate_ablation_20261122/gate_train.py": {
+      "original_sha256": "c5fdc6842241f1a2822311d5c0dcbe4e67bb180bca0afe962638de10dd1882bb",
+      "published_sha256": "c5fdc6842241f1a2822311d5c0dcbe4e67bb180bca0afe962638de10dd1882bb"
+    },
+    "research/tissue_noise_qsm_20261122/gate_ablation_20261122/protocol.json": {
+      "original_sha256": "3f6a9acb13737bb09cf72c313c22ce329f74ccde0bce91cde2ef12231b8d81f3",
+      "published_sha256": "3f6a9acb13737bb09cf72c313c22ce329f74ccde0bce91cde2ef12231b8d81f3"
+    }
+  },
+  "aggregate_tables": {
+    "research/tissue_noise_qsm_20261122/gate_ablation_20261122/stages/comparison/stage_summary.csv": 162,
+    "research/tissue_noise_qsm_20261122/gate_ablation_20261122/results/frozen/full_metrics.csv": 3260,
+    "research/tissue_noise_qsm_20261122/gate_ablation_20261122/results/frozen/paired_weak.csv": 64
+  },
+  "checkpoint_identities": {
+    "GAB-ON": {
+      "file": "on_final.pt",
+      "sha256": "9c6706e4b60f349cfcf30c65d10f234a39043baeb8602381a7d4bb7792aa30c0"
+    },
+    "GAB-OFF": {
+      "file": "off_final.pt",
+      "sha256": "e707663976e37d023017f210d096784972ff68a63351ef0a6876bc5f6fe2e04b"
+    }
+  }
+}

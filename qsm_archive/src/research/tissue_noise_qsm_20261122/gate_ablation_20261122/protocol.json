@@ -1,0 +1,54 @@
+{
+  "experiment": "QSM-GAB-20261122",
+  "registered_before_training": true,
+  "arms": {
+    "on": {
+      "id": "QSM-GAB-20261122-ON",
+      "device": "RTX 5090 physical 0",
+      "learned_residual_multiplier": "0.25 + 0.75 * sigmoid(tissue_logit)"
+    },
+    "off": {
+      "id": "QSM-GAB-20261122-OFF",
+      "device": "RTX 5090 physical 1",
+      "learned_residual_multiplier": 1
+    }
+  },
+  "training": {
+    "anchor": "S02",
+    "seed": 26112291,
+    "steps": 12000,
+    "primary": "final EMA at step 12000 (no endpoint-based selection)",
+    "patch": [
+      64,
+      64,
+      64
+    ],
+    "views_per_update": 4,
+    "auxiliary_tissue_loss_weight": 0.12,
+    "optimizer": "AdamW, peak LR 0.00032, betas (0.9,0.95), decay 0.01 on weights, 320-step warmup cosine; EMA max 0.995",
+    "data": "unchanged S02 mixture, source patients, crop/injection/noise stream and case order",
+    "frozen_data_source_sha256": "e83a3d3f08cb84320e2f340f4e5d80a1b60b18c3737be6e359a650aa0bd40781"
+  },
+  "stages": {
+    "initial": "Mask times noise-weighted mixture of two native dipole inverses (denominator constants 0.008, 0.045)",
+    "prior": "After signed learned residual, before data consistency",
+    "final": "After physical data-consistency update"
+  },
+  "primary_stage": {
+    "scenes": "10 independent support challenge volumes, original A and ±0.03 ppm with A or independent noise B",
+    "patients": "6 frozen abdominal real-delta cases, known ±0.03 ppm and reliable insertion core with fixed reference",
+    "absolute": "8 clean real-geometry simulations with known absolute labels",
+    "readouts": "honor frozen suite-specific 3-D bias/gain/HFEN/MAE/NRMSE; retain positive and negative signed bias separately. Interpret gain deficit already present at initial (=1−initial gain), change prior−initial, final−prior, final vs 1. Paired intervals by scene/patient, not voxel."
+  },
+  "supplement": "On the same ten scenes, examine the two fixed inverse solutions and the effect of allowing the estimated noise weight to change upon injection. Representative first-scene images and stage curves use identical windows.",
+  "full_test": {
+    "v1": 62,
+    "v2_inputs": 568,
+    "v2_scorable": 544,
+    "diagnostic_patients": 6,
+    "stress_patients": 6,
+    "organ_targets": 12,
+    "synthetic_support_scenes": 10
+  },
+  "caveats": "One matched training seed. Real measurements provide known delta but not absolute ground truth. Stage decomposition is within each arm; stages can change upstream when a model is retrained."
+}
