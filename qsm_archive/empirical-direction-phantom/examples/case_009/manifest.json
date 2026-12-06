@@ -1,0 +1,56 @@
+{
+  "example": "V2 target 009, combined arm D_all",
+  "units": {
+    "chi_gt": "ppm",
+    "phi_fitted": "ppm",
+    "phi_total": "ppm",
+    "roi_mask": "binary"
+  },
+  "array_hash_convention": "C-order little-endian float32 voxel values, including mask",
+  "shape": [
+    480,
+    480,
+    40
+  ],
+  "voxel_size_mm": [
+    0.7291670578643034,
+    0.7291670221226779,
+    2.5000014719749486
+  ],
+  "axis_codes": [
+    "P",
+    "L",
+    "S"
+  ],
+  "geometry": "Native voxel ordering, spatial directions and spacing retained; common coordinate origin translated to volume center.",
+  "files": {
+    "chi_gt.nii.gz": {
+      "size_bytes": 2353619,
+      "sha256": "385f735b6144b63360e4c0b15f493ba01a7353792e2392cf7480c89935a39d57",
+      "source_voxel_sha256": "bf7d3f55230490bff78dc531ecbdcb00f3e0127e70104398ca24a2c89c904b9a",
+      "source_voxel_equality": true,
+      "dtype": "float32"
+    },
+    "phi_total.nii.gz": {
+      "size_bytes": 14086566,
+      "sha256": "33f45fa7160511198f9f08cc8b86e2abfeb925c6c1afc47df619cdf1dec127dd",
+      "source_voxel_sha256": "142b8efe9272fc796c52d1c33caa9365e4d6903d9511a983316b33ee4f7b1c3b",
+      "source_voxel_equality": true,
+      "dtype": "float32"
+    },
+    "roi_mask.nii.gz": {
+      "size_bytes": 167739,
+      "sha256": "0343ee46dca9d1ce2a846951683c4bf3be5cd19a7ed4c8c86d781c6ea9b4868a",
+      "source_voxel_sha256": "55307e5b63e06017f199d675282cd567af07cd55983801498c177a59ec51735b",
+      "source_voxel_equality": true,
+      "dtype": "uint8"
+    },
+    "phi_fitted.nii": {
+      "size_bytes": 36864352,
+      "sha256": "5293a80efd1bc09e8f41c895ac5a092fb49a9778facd43b2b2a658a30ff8a4f3",
+      "source_voxel_sha256": "5a801ec21749cfc4afc5fbab745215436f13d5c687ddb0ea47116d15cc18c2aa",
+      "source_voxel_equality": true,
+      "dtype": "float32"
+    }
+  }
+}
