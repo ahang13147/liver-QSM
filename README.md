@@ -163,3 +163,7 @@ wtrnorm.jld2
 [Representative QSM experiments, frozen comparisons and reconstruction methods](RESEARCH.md)
 
 [腹部 QSM 仿真数据增强、两轮对照图与可下载的 NIfTI 示例](qsm_archive/empirical-direction-phantom/)
+
+## CondFlow R1 推理
+
+[原网格重建与可选的真实体素间距偶极核](qsm_archive/condflow-r1/README.md)
