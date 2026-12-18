@@ -1,0 +1,8 @@
+__pycache__/
+*.pt
+*.npy
+*.npz
+*.nii*
+*.dcm
+weights/
+outputs/

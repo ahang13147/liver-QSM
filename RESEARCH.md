@@ -4,6 +4,7 @@
 
 | 查找内容 | 入口 |
 |---|---|
+| 全腹部局部场反演与冻结反演器的有界场修正 | [CondFlow ATLAS700 · C 和 FC18 训练与推理](qsm_archive/condflow-atlas700/) · [模型权重](https://github.com/ahang13147/liver-QSM/releases/tag/condflow-atlas700-v1.0) |
 | 原版 CondFlow v4、v2–v5、stride 48 对照 | [CondFlow 家族](https://github.com/ahang13147/liver-QSM/blob/research/condflow/qsm_archive/catalog/condflow.md) |
 | 全部早期实验名、同名别名和父模型 | [103 个编号及其定义](https://github.com/ahang13147/liver-QSM/blob/research/archive-20261130/qsm_archive/catalog/historical-ids.json) |
 | 冻结测试 v1、v2，含不同算法的分层结果 | [测试集与基线来源](https://github.com/ahang13147/liver-QSM/blob/research/benchmarks/qsm_archive/catalog/benchmarks.md) |

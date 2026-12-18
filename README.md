@@ -1,5 +1,7 @@
 # Liver QSM Training Pipeline
 
+[CondFlow ATLAS700 · C 和 FC18 训练与推理](qsm_archive/condflow-atlas700/) · [模型权重](https://github.com/ahang13147/liver-QSM/releases/tag/condflow-atlas700-v1.0)
+
 这份文档对应当前 `batch_generate.jl`、`train_qsm_v3.py` 和 `inference_qsm.py` 的训练方案。目标是让 synthetic phantom 更接近你的真实腹部扫描：轴位显示时肝脏在左侧，脾脏在右侧，脊柱在下方，并且训练输入包含真实数据里会出现的 water+fat 信号混合。
 
 ## 这次主要修正
